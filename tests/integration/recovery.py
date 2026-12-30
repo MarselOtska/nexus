@@ -1,6 +1,7 @@
 """Run only against the disposable local Compose project."""
 
-import json, os, subprocess, time, urllib.request as http, urllib.error
+import json, os, subprocess, time, urllib.request as http
+from http.client import HTTPException
 
 
 def request(path, body=None, api=False):
@@ -23,7 +24,7 @@ def wait(predicate, seconds=30):
             state = request("/status")
             if predicate(state):
                 return state
-        except (OSError, http.client.HTTPException):
+        except (OSError, HTTPException):
             pass
         time.sleep(0.25)
     raise TimeoutError("condition not reached")
