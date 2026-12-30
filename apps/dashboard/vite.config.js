@@ -5,6 +5,7 @@ export default {
     proxy: Object.fromEntries(
       [
         "status",
+        "summary",
         "history",
         "outage",
         "restore",

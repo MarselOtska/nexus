@@ -183,7 +183,9 @@ func main() {
 	} else {
 		http.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) { w.Write(page) })
 	}
+	http.HandleFunc("GET /summary", s.summary)
 	http.HandleFunc("GET /metrics", func(w http.ResponseWriter, r *http.Request) {
+		diagnostics(w)
 		fmt.Fprintf(w, "nexus_pending %d\nnexus_accepted %d\nnexus_duplicates_total %d\nnexus_rejected_total %d\nnexus_upload_seconds %f\nnexus_free_bytes %d\n", count(s.edge, "SELECT count(*) FROM events WHERE acked=0"), count(s.edge, "SELECT count(*) FROM events"), duplicates.Load(), rejected.Load(), float64(latency.Load())/1e6, available())
 	})
 	http.HandleFunc("GET /history", func(w http.ResponseWriter, r *http.Request) {

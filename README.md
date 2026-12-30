@@ -61,7 +61,7 @@ The simulator and gateway run separate processes from a shared Go binary. Each c
 | AI intelligence | Inspect flagged events, compare models and ask fixed read-only questions with evidence links. |
 | Resilience lab | Pause uploads or MQTT intake, restart the worker, replay a cycle and inject a thermal fault. |
 | Historical playback | Scrub the last 180 cycles at 0.5× to 4×. |
-| Observability | Inspect batch timing, acknowledgments, disk capacity and queue trends. |
+| Observability | Inspect batch timing, acknowledgments, disk capacity, recent twin frame times and queue trends. |
 
 The [Blender source](assets/models/build.py) rebuilds the original 40 × 24 m GLB with `blender -b --factory-startup -P assets/models/build.py`. The dashboard uses React 19, strict TypeScript, Vite, React Three Fiber, Drei, ECharts, TanStack Query, Zustand, Tailwind and Motion.
 
@@ -99,7 +99,7 @@ One distributed trial drained 570 pending records in 18.73 seconds and verified 
 
 - Single simulated factory, fixed epoch and one writer. Raw ledgers grow until the operator retires the lab. Capacity pressure pauses the source. Permanent rejections require intervention.
 - One shared bearer token and unauthenticated loopback demo controls. No production identity, multi-tenant authorization, TLS termination or high availability.
-- The dashboard polls edge data. SignalR publishes cloud commits. The assistant has a fixed question set and a short local history. Maintenance has an empty database table in a new run.
+- The dashboard polls edge data. SignalR publishes cloud commits. The assistant has a fixed question set, a 30-minute summary and 180 cycles of interactive history. Maintenance has an empty database table in a new run.
 - The model uses procedural materials and real-time shadows. Further work includes asset compression, baked lighting, level of detail, longer playback and frame profiling.
 - Full distributed stress tests at 100 and 1,000 machines, continuous cross-service tracing, archival automation and real-world model validation remain open. No live industrial use is supported.
 

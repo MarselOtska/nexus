@@ -140,7 +140,28 @@ function World({
             ),
       );
   }, [camera, id, size.width, size.height]);
+  const frames = useRef<number[]>([]);
   useFrame((_, dt) => {
+    if (!document.hidden && dt > 0) {
+      const samples = frames.current;
+      samples.push(dt * 1000);
+      if (samples.length === 120) {
+        samples.sort((a, b) => a - b);
+        try {
+          sessionStorage.setItem(
+            "frame",
+            "Last 120 twin frames · p50 " +
+              samples[59].toFixed(1) +
+              " ms · p95 " +
+              samples[113].toFixed(1) +
+              " ms · p99 " +
+              samples[118].toFixed(1) +
+              " ms",
+          );
+        } catch {}
+        samples.length = 0;
+      }
+    }
     if (!dest.current || !controls.current) return;
     const f = 1 - Math.exp(-dt * 5);
     camera.position.lerp(dest.current, f);

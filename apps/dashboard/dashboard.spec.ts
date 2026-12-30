@@ -40,6 +40,8 @@ test("factory, selection, lab and history", async ({ page }) => {
   await button("Reset camera").click();
   await button("AI intelligence").click();
   await button("Queue depth").click();
+  await button("Last 30 minutes").click();
+  await expect(page.getByText("Mean kW")).toBeVisible();
   await expect(page.getByText("isolation-forest")).toBeVisible();
   await button("Resilience lab").click();
   try {
@@ -93,18 +95,22 @@ test("no WebGL or external keys", async ({ page }) => {
 test("dashboard recovers after a transport interruption", async ({ page }) => {
   await page.goto(origin);
   await expect(page.getByText("Power demand")).toBeVisible();
-  await page.route("**/status", route => route.abort());
+  await page.route("**/status", (route) => route.abort());
   await expect(page.getByRole("alert")).toContainText("interrupted");
   await page.unroute("**/status");
-  await expect(page.getByRole("alert")).toHaveCount(0, {timeout: 10000});
+  await expect(page.getByRole("alert")).toHaveCount(0, { timeout: 10000 });
 });
 
 test("navigation visual baseline", async ({ page }) => {
-  test.skip(process.platform !== "darwin", "Baseline captured on macOS Chromium");
+  test.skip(
+    process.platform !== "darwin",
+    "Baseline captured on macOS Chromium",
+  );
   await page.goto(origin);
   await expect(page.locator("aside")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("aside")).toHaveScreenshot("navigation.png", {
-    animations: "disabled", maxDiffPixelRatio: 0.01,
+    animations: "disabled",
+    maxDiffPixelRatio: 0.01,
   });
 });

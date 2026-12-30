@@ -139,35 +139,33 @@ function Plot({
     };
   }, []);
   useEffect(() => {
-    chart
-      .getInstanceByDom(ref.current!)
-      ?.setOption({
-        animation: false,
-        grid: { left: 42, right: 24, top: 15, bottom: 26 },
-        tooltip: { trigger: "axis" },
-        xAxis: {
-          type: "category",
-          data: labels,
-          axisLabel: { color: "#9ba7b5", hideOverlap: true },
-          axisTick: { show: false },
+    chart.getInstanceByDom(ref.current!)?.setOption({
+      animation: false,
+      grid: { left: 42, right: 24, top: 15, bottom: 26 },
+      tooltip: { trigger: "axis" },
+      xAxis: {
+        type: "category",
+        data: labels,
+        axisLabel: { color: "#9ba7b5", hideOverlap: true },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: "value",
+        scale: true,
+        splitNumber: 3,
+        splitLine: { lineStyle: { color: "#27313c" } },
+        axisLabel: { color: "#9ba7b5" },
+      },
+      series: [
+        {
+          type: "line",
+          symbol: "none",
+          data: values,
+          lineStyle: { color, width: 2 },
+          areaStyle: { color, opacity: 0.08 },
         },
-        yAxis: {
-          type: "value",
-          scale: true,
-          splitNumber: 3,
-          splitLine: { lineStyle: { color: "#27313c" } },
-          axisLabel: { color: "#9ba7b5" },
-        },
-        series: [
-          {
-            type: "line",
-            symbol: "none",
-            data: values,
-            lineStyle: { color, width: 2 },
-            areaStyle: { color, opacity: 0.08 },
-          },
-        ],
-      });
+      ],
+    });
   }, [values, labels, color]);
   return (
     <div
@@ -290,6 +288,21 @@ function Playback({ history }: { history: Sample[] }) {
   );
 }
 function Intelligence({ s, h, runs }: { s: State; h: Sample[]; runs: Run[] }) {
+  const summary = useFeed<
+    Array<{
+      Machine: string;
+      Samples: number;
+      Alerts: number;
+      MeanPower: number;
+      MaxTemperature: number;
+      First: string;
+      Last: string;
+    }>
+  >("/summary", 15000);
+  const totals = summary.data?.reduce(
+    (a, m) => [a[0] + m.Samples, a[1] + m.Alerts],
+    [0, 0],
+  );
   const scores = useFeed<{
     values: Record<string, { score: number }>;
     timestamp: string;
@@ -348,6 +361,18 @@ function Intelligence({ s, h, runs }: { s: State; h: Sample[]; runs: Run[] }) {
         " flagged samples since " +
         h[0]?.timestamp,
     ],
+    [
+      "Last 30 minutes",
+      totals && summary.data?.length
+        ? fmt(totals[0]) +
+          " observations · " +
+          fmt(totals[1]) +
+          " warnings · " +
+          summary.data[0].First +
+          " through " +
+          summary.data[0].Last
+        : "No available readings in this window",
+    ],
   ];
   return (
     <>
@@ -363,19 +388,53 @@ function Intelligence({ s, h, runs }: { s: State; h: Sample[]; runs: Run[] }) {
           ))}
         </div>
         <p>{tools[q][1]}</p>
-        <button
-          onClick={() => {
-            useNav.getState().go([1, 3, 5, 1, 6][q]);
-            if (!q)
-              useNav
-                .getState()
-                .select(
-                  !scores.isError && highest ? highest[0] : top.machineId,
-                );
-          }}
-        >
-          Evidence · {time(top.timestamp)} UTC <ArrowUpRight />
-        </button>
+        {q === 5 ? (
+          <div className="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Equipment</th>
+                  <th>Samples</th>
+                  <th>Warnings</th>
+                  <th>Mean kW</th>
+                  <th>Peak °C</th>
+                </tr>
+              </thead>
+              <tbody>
+                {summary.data?.map((m) => (
+                  <tr key={m.Machine}>
+                    <td>
+                      <button
+                        onClick={() => useNav.getState().select(m.Machine)}
+                      >
+                        {m.Machine}
+                        <ChevronRight />
+                      </button>
+                    </td>
+                    <td>{m.Samples}</td>
+                    <td>{m.Alerts}</td>
+                    <td>{m.MeanPower}</td>
+                    <td>{m.MaxTemperature}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <button
+            onClick={() => {
+              useNav.getState().go([1, 3, 5, 1, 6][q]);
+              if (!q)
+                useNav
+                  .getState()
+                  .select(
+                    !scores.isError && highest ? highest[0] : top.machineId,
+                  );
+            }}
+          >
+            Evidence · {time(top.timestamp)} UTC <ArrowUpRight />
+          </button>
+        )}
       </Panel>
       <Panel
         title="Detection comparison"
@@ -750,6 +809,12 @@ function App() {
                     ? "MQTT / SQLite / ASP.NET Core / PostgreSQL"
                     : "SQLite local mode"}{" "}
                   · {mode} · {(s.freeBytes / 1e9).toFixed(1)} GB free
+                </p>
+              </Panel>
+              <Panel title="Rendering">
+                <p>
+                  {sessionStorage.getItem("frame") ??
+                    "Open the digital twin to sample frame times."}
                 </p>
               </Panel>
               <Panel title="Batch round trip · ms">{trend("uploadMs")}</Panel>

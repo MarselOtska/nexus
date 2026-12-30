@@ -129,6 +129,48 @@
         "w": 12,
         "h": 8
       }
+    },
+    {
+      "id": 7,
+      "title": "Go heap bytes",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "nexus_heap_bytes",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 8,
+      "title": "CPU cores",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "rate(nexus_process_cpu_seconds_total[1m])",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      }
     }
   ]
 }
