@@ -1,0 +1,5 @@
+*.db
+*.db-*
+.env*
+.DS_Store
+/edge-gateway

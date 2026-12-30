@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>NEXUS · Edge operations</title>
+<style>
+*{box-sizing:border-box}body{background:#090c10;color:#f1f4f7;font:14px system-ui;margin:5vh auto;padding:0 5%;max-width:1280px}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:.18em;font-size:21px}b,output{color:#43d9a3}small,output,td,button{font:13px monospace}small,th{color:#9ba7b5}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;margin:40px 0 16px}article{flex:1;background:#10151b;padding:20px;border-top:2px solid #78a8ff;min-width:135px}article span{display:block;font:32px monospace;margin-top:8px}nav{margin:24px 0}button{background:#171d25;color:white;border:1px solid #394451;border-radius:5px;padding:12px;cursor:pointer}button:hover{border-color:#43d9a3}div{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:13px 10px;border-bottom:1px solid #29313b}td:first-child,th:first-child{text-align:left}em{color:#f6bc55}footer{margin-top:24px}
+</style>
+<header><strong><b>◩</b> NEXUS</strong><small>FACTORY 001 / SYNTHETIC SIMULATION</small><output id="mode" aria-live="polite">CONNECTING</output></header>
+<h1>Edge operations</h1>
+<section><article>Accepted<span id="accepted">–</span></article><article>Pending<span id="pending">–</span></article><article>Cloud records<span id="stored">–</span></article><article>Power · kW<span id="power">–</span></article></section>
+<nav><small id="stamp"></small><aside><button onclick="act('outage')">Simulate 60s outage</button> <button onclick="act('restore')">Restore link</button></aside></nav>
+<div><table><thead><tr><th>Equipment<th>State<th>°C<th>mm/s<th>RPM<th>kW<th>Sequence</tr></thead><tbody id="fleet"></tbody></table></div>
+<footer><small>LOCAL DEMO / SQLite → SQLite · 40 events per batch</small></footer>
+<script>
+async function act(action){await fetch('/'+action,{method:'POST'});refresh()}
+async function refresh(){try{const d=await (await fetch('/status')).json()
+for(const k of ['mode','accepted','pending','stored'])document.getElementById(k).textContent=d[k]
+mode.style.color={ONLINE:'#43d9a3',OFFLINE:'#b79bff',RECOVERING:'#78a8ff'}[d.mode]
+power.textContent=d.machines.reduce((sum,m)=>sum+m.powerKw,0).toFixed(1)
+stamp.textContent=d.machines[0]?.timestamp.slice(0,19).replace('T',' ')+' UTC'
+fleet.innerHTML=d.machines.map(m=>`<tr><td>${m.machineId}<td>${m.fault?'<em>● Warning</em>':'<b>● Running</b>'}<td>${m.temperature.toFixed(1)}<td>${m.vibration.toFixed(2)}<td>${m.rpm}<td>${m.powerKw.toFixed(2)}<td>${m.sequenceNumber}</tr>`).join('')
+}catch{mode.textContent='DISCONNECTED'}}
+refresh();setInterval(refresh,1000)
+</script>
