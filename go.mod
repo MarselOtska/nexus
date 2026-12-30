@@ -2,4 +2,13 @@ module github.com/MarselOtska/nexus
 
 go 1.27.4
 
-require github.com/mattn/go-sqlite3 v1.14.32
+require (
+	github.com/eclipse/paho.mqtt.golang v1.5.2
+	github.com/mattn/go-sqlite3 v1.14.32
+)
+
+require (
+	github.com/gorilla/websocket v1.5.3 // indirect
+	golang.org/x/net v0.55.0 // indirect
+	golang.org/x/sync v0.19.0 // indirect
+)

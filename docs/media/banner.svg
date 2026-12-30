@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="320" viewBox="0 0 1400 320" role="img" aria-label="NEXUS — Intelligence at the edge. Reliability beyond the cloud.">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#29313b"/></pattern>
+<g id="cell" fill="#131f2e" stroke="#78a8ff" stroke-width="2"><path d="m0 0 96-48 96 48v38l-96 48L0 38z"/><path d="m0 0 96 48 96-48M96 48v38" fill="none"/><path d="m20 20 52 26m-52-15 52 26" stroke="#43d9a3"/></g>
+</defs>
+<rect width="1400" height="320" fill="#090c10"/><rect x="690" width="710" height="320" fill="url(#grid)"/>
+<path transform="translate(62 68) scale(2.4)" fill="#43d9a3" d="M2 28V4h6l16 16V4h6v24h-6L8 12v16zM12 4h8v8zM12 20l8 8h-8z"/>
+<g fill="#f1f4f7" font-family="Helvetica,Arial,sans-serif"><text x="157" y="134" font-size="80" font-weight="700" letter-spacing="10">NEXUS</text><text x="66" y="211" font-size="30">Intelligence at the edge.</text><text x="66" y="252" fill="#9ba7b5" font-size="30">Reliability beyond the cloud.</text></g>
+<g fill="none" stroke="#43d9a3" stroke-width="2" stroke-dasharray="6 6"><path d="m680 170 160-80 320 160 240-120M680 206l160 80 500-250"/></g>
+<use href="#cell" x="755" y="139"/><use href="#cell" x="1112" y="139"/><use href="#cell" x="934" y="184"/><use href="#cell" x="934" y="123"/><use href="#cell" x="934" y="62"/>
+</svg>

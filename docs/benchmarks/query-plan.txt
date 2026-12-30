@@ -1,0 +1,9 @@
+Limit  (cost=0.28..148.36 rows=60 width=514) (actual time=0.083..0.537 rows=60 loops=1)
+  Buffers: shared hit=57
+  ->  Index Scan using samples on telemetry  (cost=0.28..1478.55 rows=599 width=514) (actual time=0.082..0.535 rows=60 loops=1)
+        Index Cond: (machine = 'motor-002'::text)
+        Buffers: shared hit=57
+Planning:
+  Buffers: shared hit=180
+Planning Time: 1.222 ms
+Execution Time: 0.630 ms

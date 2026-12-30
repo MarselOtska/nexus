@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NEXUS synthetic event v1",
+  "type": "object",
+  "required": [
+    "eventId",
+    "schemaVersion",
+    "synthetic",
+    "factoryId",
+    "streamEpoch",
+    "correlationId",
+    "machineId",
+    "sequenceNumber",
+    "timestamp",
+    "status",
+    "fault",
+    "temperature",
+    "vibration",
+    "powerKw",
+    "rpm",
+    "operatingHours",
+    "productionCount"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "pattern": "^demo-001/[a-z]+-[0-9]{3}/[1-9][0-9]*$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "synthetic": {
+      "const": true
+    },
+    "factoryId": {
+      "const": "factory-001"
+    },
+    "streamEpoch": {
+      "const": "demo-001"
+    },
+    "correlationId": {
+      "type": "string",
+      "pattern": "^cycle-[1-9][0-9]*$"
+    },
+    "machineId": {
+      "enum": [
+        "arm-001",
+        "arm-002",
+        "conveyor-001",
+        "conveyor-002",
+        "motor-001",
+        "motor-002",
+        "motor-003",
+        "cooling-001",
+        "compressor-001",
+        "packaging-001"
+      ]
+    },
+    "sequenceNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "status": {
+      "enum": [
+        "running",
+        "warning"
+      ]
+    },
+    "fault": {
+      "type": "boolean"
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "vibration": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "powerKw": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "rpm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "operatingHours": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+    },
+    "productionCount": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000000000.0
+    }
+  }
+}

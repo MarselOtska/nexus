@@ -1,0 +1,54 @@
+name: nexus
+services:
+  anomaly:
+    build: apps/anomaly-service
+    profiles: [ml]
+  broker:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./infrastructure/docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt:/mosquitto/data
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: local-demo
+      POSTGRES_DB: nexus
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "nexus"]
+      interval: 2s
+      retries: 30
+  api:
+    build: apps/operations-api
+    environment:
+      DATABASE: Host=db;Database=nexus;Username=postgres;Password=local-demo
+      TOKEN: ${NEXUS_TOKEN:-simulation-only}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [default, viewer]
+    ports: ["127.0.0.1:5080:8080"]
+  gateway:
+    build: .
+    environment:
+      ROLE: edge
+      TOKEN: ${NEXUS_TOKEN:-simulation-only}
+    volumes: [edge:/data]
+    networks: [default, viewer]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [broker, api]
+    restart: on-failure
+  simulator:
+    build: .
+    environment: {ROLE: simulator}
+    volumes: [sim:/data]
+    depends_on: [broker, gateway]
+    restart: on-failure
+volumes:
+  pg:
+  edge:
+  mqtt:
+  sim:
+networks:
+  viewer: {}
+  default:
+    internal: true

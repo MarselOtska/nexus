@@ -1,0 +1,12 @@
+.git
+.venv
+**/node_modules
+**/dist
+**/bin
+**/obj
+*.db*
+.env*
+
+**/.terraform
+**/test-results
+docs/media

@@ -1,0 +1,62 @@
+{
+  "rules": {
+    "precision": 1.0,
+    "recall": 0.7303370786516854,
+    "f1": 0.8441558441558441,
+    "fpr": 0.0,
+    "delaySamples": {
+      "temperature drift": 32,
+      "vibration": 0,
+      "power": 0,
+      "dropout": 0,
+      "range": 0,
+      "spike": 0
+    },
+    "p95Microseconds": 0.959
+  },
+  "rolling-ewma": {
+    "precision": 1.0,
+    "recall": 0.3651685393258427,
+    "f1": 0.5349794238683128,
+    "fpr": 0.0,
+    "delaySamples": {
+      "temperature drift": 24,
+      "vibration": 0,
+      "power": 0,
+      "dropout": 0,
+      "range": 0,
+      "spike": 0
+    },
+    "p95Microseconds": 547.30655
+  },
+  "isolation-forest": {
+    "precision": 0.9612403100775194,
+    "recall": 0.6966292134831461,
+    "f1": 0.8078175895765473,
+    "fpr": 0.006925207756232687,
+    "delaySamples": {
+      "temperature drift": 9,
+      "vibration": 9,
+      "power": 0,
+      "dropout": 0,
+      "range": 0,
+      "spike": 0
+    },
+    "p95Microseconds": 933.8797999999999
+  },
+  "river": {
+    "precision": 0.6543778801843319,
+    "recall": 0.797752808988764,
+    "f1": 0.7189873417721518,
+    "fpr": 0.1038781163434903,
+    "delaySamples": {
+      "temperature drift": 7,
+      "vibration": 15,
+      "power": 2,
+      "dropout": 0,
+      "range": 0,
+      "spike": 0
+    },
+    "p95Microseconds": 15.542
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "title": "NEXUS \u00b7 Edge operations",
+  "uid": "nexus",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Pending",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "nexus_pending",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 2,
+      "title": "Accepted per second",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "rate(nexus_accepted[1m])",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 3,
+      "title": "Batch latency",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "nexus_upload_seconds",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 4,
+      "title": "Duplicate receipts",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "nexus_duplicates_total",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 5,
+      "title": "Rejected attempts",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "nexus_rejected_total",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 6,
+      "title": "Disk available",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "nexus",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "nexus_free_bytes",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    }
+  ]
+}

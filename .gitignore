@@ -3,3 +3,16 @@
 .env*
 .DS_Store
 /edge-gateway
+
+.venv/
+node_modules/
+bin/
+obj/
+dist/
+__pycache__/
+test-results/
+*.tfstate*
+.terraform/
+
+*.tfvars
+*.tfplan

@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/MarselOtska/nexus/apps/edge-gateway
+cpu: Apple M4
+BenchmarkEdge/10-10 	     100	    304779 ns/op	     32811 events/s	       244.0 p50-us/cycle	       600.0 p95-us/cycle	       818.0 p99-us/cycle	   46650 B/op	     803 allocs/op
+BenchmarkEdge/100-10         	     100	   2134694 ns/op	     46845 events/s	      1400 p50-us/cycle	      3747 p95-us/cycle	      4665 p99-us/cycle	  404205 B/op	    7734 allocs/op
+BenchmarkEdge/1000-10        	     100	  38066962 ns/op	     26269 events/s	     31755 p50-us/cycle	     79767 p95-us/cycle	     91950 p99-us/cycle	 3981268 B/op	   77055 allocs/op
+PASS
+ok  	github.com/MarselOtska/nexus/apps/edge-gateway	4.345s
