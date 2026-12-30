@@ -1,0 +1,28 @@
+name: Verify simulated factory
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - run: make test
+      - run: make demo
+      - run: make integration
+      - run: cd apps/dashboard && npx playwright install --with-deps chromium && npm test -- --workers=1
+      - if: failure()
+        run: docker compose logs --tail 60
+      - if: always()
+        run: docker compose down
