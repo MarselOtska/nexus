@@ -6,7 +6,7 @@ An industrial digital twin that continues processing data when connectivity disa
 
 Disconnect the simulated cloud, restart the gateway and watch the local queue survive. Restore the link and check every accepted ID against PostgreSQL. All equipment, telemetry, controls and failures are synthetic. No external AI key or cloud account is required.
 
-[Watch the 29-second recording](docs/media/demo.webm) · [Mobile screenshot](docs/media/view-390.png) · [Architecture](docs/architecture/README.md) · [Measurements](docs/benchmarks/README.md) · [Deployment](docs/runbooks/deployment.md)
+[Watch the recording](docs/media/demo.webm) · [Mobile screenshot](docs/media/view-390.png) · [Architecture](docs/architecture/README.md) · [Measurements](docs/benchmarks/README.md) · [Deployment](docs/runbooks/deployment.md)
 
 ![Actual NEXUS overview showing the factory, equipment and power trend](docs/media/overview.png)
 
@@ -56,18 +56,18 @@ The simulator and gateway run separate processes from a shared Go binary. Each c
 |---|---|
 | Factory overview | Check live power, warnings and queue depth. |
 | Machine explorer | Search, select a machine and inspect its recent temperature history without WebGL. |
-| Digital twin | Orbit, toggle projection and labels, reset or enter fullscreen. Use left and right arrows to select equipment and Escape to close details. |
+| Digital twin | Orbit, use top and side camera presets, toggle projection and labels, reset or enter fullscreen. Use left and right arrows to select equipment and Escape to close details. |
 | Edge synchronization | Compare accepted and acknowledged counts, gaps, rejections and duplicate receipts. |
-| AI intelligence | Inspect flagged events, compare models and ask fixed read-only questions with evidence links. |
-| Resilience lab | Pause uploads or MQTT intake, restart the worker, replay a cycle and inject a thermal fault. |
-| Historical playback | Scrub the last 180 cycles at 0.5× to 4×. |
+| AI intelligence | Inspect the anomaly timeline, compare models and ask bounded read-only questions with event evidence links. |
+| Resilience lab | Run all six scenarios with expected and observed outcomes, including an abrupt gateway restart and out-of-order delivery. Manual controls also pause MQTT intake and restart the worker. |
+| Historical playback | Scrub a fixed snapshot of the last 900 cycles at 0.5× to 4×. |
 | Observability | Inspect batch timing, acknowledgments, disk capacity, recent twin frame times and queue trends. |
 
 The [Blender source](assets/models/build.py) rebuilds the original 40 × 24 m GLB with `blender -b --factory-startup -P assets/models/build.py`. The dashboard uses React 19, strict TypeScript, Vite, React Three Fiber, Drei, ECharts, TanStack Query, Zustand, Tailwind and Motion.
 
 ## Optional services
 
-`make observe` adds live FastAPI scoring, Grafana, Prometheus and Jaeger. The read-only assistant uses predefined queries over local telemetry. It cannot run SQL or issue commands. Without the ML profile, the first answer falls back to the highest temperature. The comparison table uses the [recorded synthetic evaluation](docs/ml/README.md).
+`make observe` adds live FastAPI scoring, Grafana, Prometheus and Jaeger. The read-only assistant routes supported questions to five fixed tools over local telemetry, with bounded machine and time arguments. It cannot execute user SQL or issue commands and needs no external model. Without the ML profile, the highest-score shortcut falls back to the highest temperature. The comparison table uses the [recorded synthetic evaluation](docs/ml/README.md).
 
 The authenticated API listens on loopback port 5080. Use the same NEXUS_TOKEN for both processes. The default is public and intended only for this simulation.
 
@@ -89,6 +89,7 @@ The Docker demo needs no host SDK. For development install Go 1.27.4 with CGO, .
 | `make simulate-outage`, `make restore` | Local 60-second outage or early restore |
 | `make integration`, `make reconcile` | Restart, duplicate, partial receipt, out-of-order and ID checks |
 | `make benchmark` | Generation and SQLite cycles with 10, 100 and 1,000 fixture machines |
+| `make benchmark-pipeline` | Fresh isolated MQTT → SQLite → HTTP → PostgreSQL trials at 10, 100 and 1,000 machines; build the demo images first |
 | `make replay` | k6 duplicate workload against the running demo |
 | `make evaluate` | Regenerate chronological ML evaluation with seed 42 |
 | `make local` | Minimal Go-only sandbox with two SQLite files and the original HTML view, on the same port |
@@ -99,9 +100,9 @@ One distributed trial drained 570 pending records in 18.73 seconds and verified 
 
 - Single simulated factory, fixed epoch and one writer. Raw ledgers grow until the operator retires the lab. Capacity pressure pauses the source. Permanent rejections require intervention.
 - One shared bearer token and unauthenticated loopback demo controls. No production identity, multi-tenant authorization, TLS termination or high availability.
-- The dashboard polls edge data. SignalR publishes cloud commits. The assistant has a fixed question set, a 30-minute summary and 180 cycles of interactive history. Maintenance has an empty database table in a new run.
+- The dashboard polls edge data. SignalR publishes cloud commits. The assistant is a deterministic question router, not a general language model. Playback covers 900 cycles. Maintenance records are explicitly synthetic fixtures cached at the edge for offline use.
 - The model uses procedural materials and real-time shadows. Further work includes asset compression, baked lighting, level of detail, longer playback and frame profiling.
-- Full distributed stress tests at 100 and 1,000 machines, continuous cross-service tracing, archival automation and real-world model validation remain open. No live industrial use is supported.
+- The pipeline benchmark is a short local trial, not a capacity guarantee. Extended stress and disk-pressure tests, MQTT trace-context propagation, archival automation and real-world model validation remain open. No live industrial use is supported.
 
 ## Contributing
 

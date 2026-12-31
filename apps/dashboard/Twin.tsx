@@ -1,5 +1,10 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, useGLTF, OrthographicCamera } from "@react-three/drei";
+import {
+  OrbitControls,
+  useGLTF,
+  OrthographicCamera,
+  PerformanceMonitor,
+} from "@react-three/drei";
 import {
   useRef,
   useState,
@@ -9,7 +14,14 @@ import {
   type ReactNode,
 } from "react";
 import { Vector3, Group, Mesh } from "three";
-import { Maximize, RotateCcw, Scan, Tags } from "lucide-react";
+import {
+  Grid2x2,
+  Maximize,
+  RotateCcw,
+  Box,
+  Tags,
+  Warehouse,
+} from "lucide-react";
 import type { Sample } from "./src";
 type Point = [number, number, number];
 const pos: Record<string, Point> = {
@@ -24,6 +36,12 @@ const pos: Record<string, Point> = {
   "motor-002": [0, 3, 7],
   "motor-003": [5, 3, 7],
 };
+// Camera offsets for a 40 by 24 metre floor. The first is the reset view.
+const views: Point[] = [
+  [28, 24, 32],
+  [0, 48, 0.05],
+  [0, 7, 48],
+];
 type Props = { data: Sample[]; select: (id: string) => void; id: string };
 function Part({
   m,
@@ -113,7 +131,8 @@ function World({
   select,
   labels,
   ortho,
-}: { labels: boolean; ortho: boolean } & Props) {
+  view,
+}: { labels: boolean; ortho: boolean; view: number } & Props) {
   const { scene, nodes } = useGLTF("/factory.glb");
   const { camera, size } = useThree();
   const controls = useRef<React.ComponentRef<typeof OrbitControls>>(null);
@@ -135,11 +154,11 @@ function World({
       .add(
         p
           ? new Vector3(12, 12, 15)
-          : new Vector3(28, 24, 32).multiplyScalar(
+          : new Vector3(...views[view]).multiplyScalar(
               Math.max(1.19, (1.66 * size.height) / size.width),
             ),
       );
-  }, [camera, id, size.width, size.height]);
+  }, [camera, id, view, size.width, size.height]);
   const frames = useRef<number[]>([]);
   useFrame((_, dt) => {
     if (!document.hidden && dt > 0) {
@@ -229,7 +248,13 @@ const webgl = !!document.createElement("canvas").getContext("webgl2");
 export default function Twin(p: Props) {
   const [ortho, set] = useState(false),
     [labels, toggle] = useState(false),
-    [reset, key] = useState(0);
+    [reset, key] = useState(0),
+    [view, look] = useState(0),
+    [dpr, scale] = useState(1.5);
+  const show = (next: number) => {
+    p.select("");
+    look(next);
+  };
   const fallback = (
     <div className="fallback">
       <p>Equipment view · WebGL unavailable</p>
@@ -246,18 +271,32 @@ export default function Twin(p: Props) {
         <button
           aria-label="Reset camera"
           onClick={() => {
-            p.select("");
+            show(0);
             key(reset + 1);
           }}
         >
           <RotateCcw />
         </button>
         <button
+          aria-label="Top view"
+          aria-pressed={view === 1}
+          onClick={() => show(1)}
+        >
+          <Grid2x2 />
+        </button>
+        <button
+          aria-label="Side view"
+          aria-pressed={view === 2}
+          onClick={() => show(2)}
+        >
+          <Warehouse />
+        </button>
+        <button
           aria-label="Toggle projection"
           aria-pressed={ortho}
           onClick={() => set(!ortho)}
         >
-          <Scan />
+          <Box />
         </button>
         <button
           aria-label="Toggle labels"
@@ -291,20 +330,33 @@ export default function Twin(p: Props) {
               style={{ borderColor: m.fault ? "#fa647a" : "#43d9a3" }}
               onClick={() => p.select(m.machineId)}
             >
-              {m.machineId}
+              {m.machineId} · {m.temperature.toFixed(0)} °C
             </button>
           ))}
       <Boundary fallback={fallback}>
         {webgl ? (
           <Canvas
             shadows
-            dpr={[1, 1.5]}
+            dpr={Math.min(dpr, devicePixelRatio)}
             camera={{ position: [28, 24, 32], fov: 35 }}
             onPointerMissed={() => p.select("")}
           >
-            <Suspense fallback={null}>
-              <World key={reset} {...p} labels={labels} ortho={ortho} />
-            </Suspense>
+            <PerformanceMonitor
+              onDecline={() => scale(1)}
+              onIncline={() => scale(1.5)}
+              flipflops={3}
+              onFallback={() => scale(1)}
+            >
+              <Suspense fallback={null}>
+                <World
+                  key={reset}
+                  {...p}
+                  labels={labels}
+                  ortho={ortho}
+                  view={view}
+                />
+              </Suspense>
+            </PerformanceMonitor>
           </Canvas>
         ) : (
           fallback

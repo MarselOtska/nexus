@@ -27,6 +27,8 @@ builder.Services.AddRateLimiter(o =>
 });
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 512_000);
 var app = builder.Build();
+// Only the isolated scale benchmark accepts fixture-0000 style machine IDs.
+Contract.Fixtures = app.Configuration["ALLOW_FIXTURES"] == "true";
 var token = app.Configuration["TOKEN"] ?? throw new Exception("TOKEN required");
 await using var db = NpgsqlDataSource.Create(app.Configuration["DATABASE"]!);
 await using (var init = db.CreateCommand("""
@@ -34,7 +36,27 @@ await using (var init = db.CreateCommand("""
     INSERT INTO factories VALUES ('factory-001',true) ON CONFLICT DO NOTHING;
     CREATE TABLE IF NOT EXISTS maintenance ("Id" bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
       "MachineId" text, "Performed" timestamptz, "Notes" text);
+    INSERT INTO maintenance ("MachineId","Performed","Notes")
+      SELECT machine, now() - age, 'Simulated: ' || note FROM (VALUES
+        ('motor-001', interval '9 days', 'bearing grease and alignment check'),
+        ('motor-002', interval '34 days', 'cooling fan replaced'),
+        ('motor-002', interval '3 days', 'thermal sensor calibrated'),
+        ('motor-003', interval '21 days', 'coupling inspected'),
+        ('conveyor-001', interval '12 days', 'belt tension adjusted'),
+        ('conveyor-002', interval '16 days', 'roller set replaced'),
+        ('arm-001', interval '27 days', 'joint lubrication'),
+        ('arm-002', interval '6 days', 'gripper pads replaced'),
+        ('compressor-001', interval '18 days', 'intake filter replaced'),
+        ('packaging-001', interval '11 days', 'seal bar cleaned'),
+        ('cooling-001', interval '24 days', 'coolant level checked')
+      ) AS seed(machine, age, note) WHERE NOT EXISTS (SELECT 1 FROM maintenance);
     CREATE TABLE IF NOT EXISTS model_versions (id text PRIMARY KEY, metadata jsonb);
+    INSERT INTO model_versions VALUES
+      ('rules-v1', '{"method":"rules","dataset":"synthetic reference, seed 42"}'),
+      ('rolling-ewma-v1', '{"method":"rolling-ewma","window":60,"span":30,"dataset":"synthetic reference, seed 42"}'),
+      ('isolation-forest-v1', '{"method":"isolation-forest","trees":40,"contamination":0.01,"dataset":"synthetic reference, seed 42"}'),
+      ('river-v1', '{"method":"river half-space trees","trees":12,"height":6,"window":100,"dataset":"synthetic reference, seed 42"}')
+      ON CONFLICT DO NOTHING;
     CREATE TABLE IF NOT EXISTS simulation_runs (epoch text PRIMARY KEY, seed bigint NOT NULL);
     INSERT INTO simulation_runs VALUES ('demo-001',42) ON CONFLICT DO NOTHING;
     CREATE TABLE IF NOT EXISTS telemetry (
@@ -42,6 +64,9 @@ await using (var init = db.CreateCommand("""
       id text PRIMARY KEY, machine text NOT NULL, epoch text NOT NULL,
       seq bigint NOT NULL, observed timestamptz NOT NULL, data jsonb NOT NULL,
       UNIQUE(machine,epoch,seq));
+    -- Insert time, just before commit. Rows written before this column existed stay null.
+    ALTER TABLE telemetry ADD COLUMN IF NOT EXISTS received timestamptz;
+    ALTER TABLE telemetry ALTER COLUMN received SET DEFAULT clock_timestamp();
     CREATE OR REPLACE VIEW machine_states AS SELECT DISTINCT ON(machine,epoch) * FROM telemetry ORDER BY machine,epoch,seq DESC;
     CREATE OR REPLACE VIEW anomalies AS SELECT * FROM telemetry WHERE data->>'fault'='true';
     CREATE OR REPLACE VIEW checkpoints AS SELECT machine,epoch,max(seq) high,count(*) stored,max(seq)-count(*) missing FROM telemetry GROUP BY machine,epoch;
@@ -125,6 +150,11 @@ async Task<IResult> Query(string sql, string machine = "", long cursor = 0, Canc
 var api = app.MapGroup("/api/v1");
 api.MapGet("/factories", (Registry db, CancellationToken ct) => db.Factories.AsNoTracking().ToListAsync(ct));
 api.MapGet("/machines/{id}/maintenance", (Registry db, string id, CancellationToken ct) => db.MaintenanceRecords.AsNoTracking().Where(m => m.MachineId == id).OrderByDescending(m => m.Performed).Take(20).ToListAsync(ct));
+api.MapGet("/maintenance", (CancellationToken ct) => Query("""
+ SELECT jsonb_build_object('machineId',"MachineId",'performed',"Performed",'notes',"Notes")
+ FROM maintenance ORDER BY "Performed" DESC LIMIT 200
+ """, ct: ct));
+api.MapGet("/models", (CancellationToken ct) => Query("SELECT metadata || jsonb_build_object('id',id) FROM model_versions ORDER BY id", ct: ct));
 api.MapGet("/machines", (CancellationToken ct) => Query("SELECT DISTINCT ON(machine) data FROM telemetry ORDER BY machine,seq DESC", ct: ct));
 api.MapGet("/machines/{id}", (string id, CancellationToken ct) => Query("SELECT data FROM telemetry WHERE machine=@machine ORDER BY seq DESC LIMIT 1", id, ct: ct));
 const string history = "SELECT data || jsonb_build_object('cursor',ordinal) FROM telemetry WHERE ordinal>@cursor ";
@@ -146,6 +176,7 @@ await app.RunAsync();
 public class Feed : Hub { }
 public static class Contract
 {
+    public static bool Fixtures { get; set; }
     public static bool Valid(JsonElement e)
     {
         try
@@ -156,7 +187,8 @@ public static class Contract
             var m = S("machineId");
             return n > 0 && e.GetProperty("synthetic").GetBoolean() && e.GetProperty("schemaVersion").GetInt32() == 1
                 && S("factoryId") == "factory-001" && S("streamEpoch") == "demo-001"
-                && System.Text.RegularExpressions.Regex.IsMatch(m, @"\A(?:(?:arm|conveyor)-00[12]|motor-00[123]|(?:cooling|compressor|packaging)-001)\z")
+                && (System.Text.RegularExpressions.Regex.IsMatch(m, @"\A(?:(?:arm|conveyor)-00[12]|motor-00[123]|(?:cooling|compressor|packaging)-001)\z")
+                    || Fixtures && System.Text.RegularExpressions.Regex.IsMatch(m, @"\Afixture-[0-9]{4}\z"))
                 && S("eventId") == $"demo-001/{m}/{n}" && S("correlationId") == $"cycle-{n}"
                 && e.GetProperty("timestamp").GetDateTime().Kind == DateTimeKind.Utc
                 && Range("temperature", 200) && Range("vibration", 100) && Range("rpm", 20000)

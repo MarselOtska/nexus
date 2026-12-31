@@ -1,5 +1,5 @@
 import numpy as np
-from model import dataset, statistics, score
+from model import dataset, score, statistics
 
 
 def test_seed_and_chronology():

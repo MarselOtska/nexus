@@ -40,3 +40,19 @@ sequenceDiagram
 The dashboard polls local status every second and the last 180 cycles every four seconds. The API also supports SignalR notifications at /live. The local view remains available when the ingestion process stops. Offline rules evaluate temperature at the source. Optional FastAPI scoring uses the latest 61 cycles via the gateway. All measurements are synthetic.
 
 The JSON schema in packages/contracts describes the wire shape. Both runtimes additionally verify ID construction and allowed status combinations. Versions other than 1 are rejected. Adding optional fields is compatible. Changes in meaning need a new version.
+
+## Maintenance, experiments and diagnostics
+
+Maintenance fixtures are seeded in PostgreSQL with explicit `Simulated:` notes. The gateway copies them into its SQLite `cache` table after a successful connection. A cache replacement is a single committed statement; reads can continue through an outage or process restart. The UI shows the fetch time and source. These records are descriptive only and never control equipment.
+
+The outage deadline and run log persist in SQLite. Scenario B deliberately exits the gateway without cleanup; Compose restarts it from the committed ledger. Scenario results live in browser memory and survive page navigation, but not a reload. Process-local duplicate counts, reorder counters and the latest 256 upload timings reset after restart. The private HTTP mux prevents tracing dependencies' global debug handlers from being exposed.
+
+`GET /reconcile` compares per-machine acknowledged counts and cloud sequence gaps. It is a lightweight consistency check, not an event-ID proof. `make reconcile`, the integration test and the isolated pipeline benchmark compare actual IDs. A pending queue can coexist with a successful count check; the scenario runner waits for the queue to settle before reporting recovery.
+
+Playback captures up to 900 complete cycles once per visit. Live charts continue using 180 cycles. The assistant executes five fixed read-only functions with bounded arguments and returns event IDs and timestamps; question text is never interpolated into SQL. Maintenance and reconciliation honor the simulated cloud outage.
+
+The optional tracing profile exports MQTT receive spans and HTTP upload spans. W3C trace context connects edge uploads to API request/storage spans. MQTT receive spans are separate traces; no end-to-end MQTT context propagation is claimed. PostgreSQL's `received` timestamp records insertion just before commit, not a durable acknowledgment time. Older rows retain null values.
+
+## Isolated scale trials
+
+The benchmark creates a unique Compose project and fresh volumes for each machine count, then removes only that project's resources in a `finally` block. `FLEET_SIZE` selects synthetic `fixture-0000` identities; the API accepts them only with `ALLOW_FIXTURES=true`. The demo's ten-machine allowlist and v1 identity scheme stay unchanged. `UPLOAD_BATCH=100` and `UPLOAD_INTERVAL_MS=20` provide benchmark upload capacity; normal defaults remain 40 and 1000 ms. The same seed, source outbox, broker, edge ledger and database transaction path are exercised.

@@ -17,7 +17,7 @@ func (s site) summary(w http.ResponseWriter, r *http.Request) {
  round(avg(json_extract(data,'$.powerKw')),2),round(max(json_extract(data,'$.temperature')),2),
  min(json_extract(data,'$.timestamp')),max(json_extract(data,'$.timestamp'))
  FROM events
- WHERE julianday(json_extract(data,'$.timestamp')) BETWEEN julianday(?) AND julianday(?)
+ WHERE seq>(SELECT max(seq) FROM events)-1860 AND julianday(json_extract(data,'$.timestamp')) BETWEEN julianday(?) AND julianday(?)
  GROUP BY machine ORDER BY machine`, end.Add(-30*time.Minute).Format(time.RFC3339Nano), end.Format(time.RFC3339Nano))
 	if err != nil {
 		http.Error(w, "Summary unavailable", 503)

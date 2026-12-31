@@ -1,6 +1,9 @@
 """blender -b --factory-startup -P assets/models/build.py"""
 
-import bpy as b, math, os
+import math
+import os
+
+import bpy as b
 from mathutils import Vector
 
 b.ops.wm.read_factory_settings(use_empty=True)

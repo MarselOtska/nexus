@@ -13,7 +13,11 @@ make restore
 make reconcile
 ```
 
-For the optional ML service and operational dashboards use `make observe`. Open Grafana at http://127.0.0.1:3000/d/nexus, Prometheus at http://127.0.0.1:9090 and Jaeger at http://127.0.0.1:16686. Select nexus-api in Jaeger. The metrics endpoint is http://127.0.0.1:8080/metrics. API spans cover requests, storage and SignalR. Prometheus scrapes every five seconds. Use `docker compose -f docker-compose.yml -f compose.observe.yml --profile ml down` to stop everything while preserving named volumes.
+For the optional ML service and operational dashboards use `make observe`. Open Grafana at http://127.0.0.1:3000/d/nexus, Prometheus at http://127.0.0.1:9090 and Jaeger at http://127.0.0.1:16686. Select nexus-api or nexus-gateway in Jaeger. Edge HTTP upload spans propagate trace context into API requests; MQTT receive spans are separate. The metrics endpoint is http://127.0.0.1:8080/metrics. API spans cover requests, storage and SignalR. Prometheus scrapes every five seconds. Use `docker compose -f docker-compose.yml -f compose.observe.yml --profile ml down` to stop everything while preserving named volumes.
+
+Run the integration test and browser resilience scenarios sequentially: both deliberately alter the same local factory. `make benchmark-pipeline` uses separate projects, dynamically assigned loopback ports and fresh disposable volumes, so it does not reset the demo. It requires the `nexus-api` and `nexus-gateway` images produced by `make demo`.
+
+On hosts with a stale Buildx selection, a command-scoped override avoids changing global Docker settings. For OrbStack, use `DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock BUILDX_BUILDER=default docker compose up --build -d` after confirming that socket is the running engine.
 
 If the queue stalls, inspect pending count, rejection attempts and free disk space. Restore connectivity, check the API token on both services and inspect logs before restarting. Never delete an unacknowledged volume. API events are immutable. Resolve mismatched epochs or conflicting payloads from backup. The gateway retries unacknowledged items.
 
