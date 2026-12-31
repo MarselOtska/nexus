@@ -550,8 +550,11 @@ function Reply({ reply }: { reply: Answer | string }) {
           </li>
         ))}
       </ul>
-      {reply.tool && (
-        <button onClick={() => go(destinations[reply.page] ?? 0)}>
+      {reply.tool && destinations[reply.page] !== 4 && (
+        <button
+          className="follow"
+          onClick={() => go(destinations[reply.page] ?? 0)}
+        >
           Open {pages[destinations[reply.page] ?? 0].toLowerCase()}
           <ArrowUpRight />
         </button>

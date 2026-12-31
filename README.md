@@ -1,14 +1,70 @@
 ![NEXUS — Intelligence at the edge. Reliability beyond the cloud.](docs/media/banner.svg)
 
-# NEXUS · Autonomous industrial edge intelligence
+# NEXUS
 
-An industrial digital twin that continues processing data when connectivity disappears. Built by **Marsel Otska**. [MIT license](LICENSE).
+**The factory keeps running when the cloud disappears.**
 
-Disconnect the simulated cloud, restart the gateway and watch the local queue survive. Restore the link and check every accepted ID against PostgreSQL. All equipment, telemetry, controls and failures are synthetic. No external AI key or cloud account is required.
+Designed and built by **[Marsel Otska](https://github.com/MarselOtska)** · [MIT license](LICENSE)
 
-[Watch the recording](docs/media/demo.webm) · [Mobile screenshot](docs/media/view-390.png) · [Architecture](docs/architecture/README.md) · [Measurements](docs/benchmarks/README.md) · [Deployment](docs/runbooks/deployment.md)
+NEXUS is an open-source industrial digital twin with an offline-first edge gateway. Ten simulated machines stream live telemetry into a 3D factory. Cut the network and the gateway keeps accepting readings into a durable local queue. Kill the gateway mid-outage and the queue is still there. Reconnect, and every accepted event is checked by ID against PostgreSQL.
 
-![Actual NEXUS overview showing the factory, equipment and power trend](docs/media/overview.png)
+![Live demo: the link drops, events queue at the edge, then the backlog drains after the link is restored](docs/media/demo.gif)
+
+| Measured locally | Result |
+|---|---|
+| Throughput at 1,000 simulated machines | 968.9 events/s, P95 415 ms from source to database, with 900 events still queued at cutoff and then drained |
+| Throughput at 100 simulated machines | 97.0 events/s, P95 38.2 ms from source to database |
+| Recovery after an outage, gateway and broker restarts | 590 queued events drained in 19.4 s (`make integration`, 31 December 2026) |
+| Events lost in the reconciled runs | 0 |
+
+These are short single trials on one laptop with synthetic data. The [benchmark notes](docs/benchmarks/README.md) give the hardware, method and limits.
+
+[Architecture](docs/architecture/README.md) · [Benchmarks](docs/benchmarks/README.md) · [Deployment](docs/runbooks/deployment.md) · [Full-quality recording](docs/media/demo.webm)
+
+## Highlights
+
+- **No silent loss.** The gateway commits to SQLite before it confirms a reading, and clears it only after PostgreSQL commits.
+- **Safe to repeat.** Delivery is at least once. Unique event IDs and payload checks stop duplicates from creating extra rows.
+- **Failure you can press a button for.** Six scenarios inject outages, crashes, duplicates and disorder, then compare expected and observed outcomes.
+- **Answers with evidence.** A read-only assistant links each answer to the stored events behind it. It cannot run arbitrary SQL or control a machine.
+- **Runs offline.** One Docker command, with no cloud account and no AI key.
+
+## Screenshots
+
+### 3D digital twin
+![Digital twin with live temperature labels on all ten machines](docs/media/twin.png)
+
+### Machine details with history, warnings and simulated maintenance
+![Motor 002 focused in the factory beside its readings and temperature history](docs/media/machine.png)
+
+### Resilience lab
+![Resilience scenarios marked passed with expected and observed outcomes](docs/media/resilience.png)
+
+### Assistant and anomaly model comparison
+![Assistant answer with linked evidence above the model comparison table](docs/media/assistant.png)
+
+<details>
+<summary>More: factory overview, observability and mobile</summary>
+
+![Factory overview with equipment and power trend](docs/media/overview.png)
+![Service status and batch latency](docs/media/observability.png)
+<img src="docs/media/view-390.png" width="300" alt="Factory overview on a phone">
+
+</details>
+
+## Technologies
+
+| Area | Built with |
+|---|---|
+| Edge gateway and simulator | Go 1.27, SQLite (WAL), MQTT with Eclipse Paho and Mosquitto |
+| Operations API | C#, ASP.NET Core 10, Entity Framework Core, SignalR, OpenAPI |
+| Data | PostgreSQL 17, optional TimescaleDB |
+| Anomaly detection | Python 3.12, FastAPI, scikit-learn, River |
+| Dashboard | React 19, TypeScript, Vite, Tailwind CSS, Motion, TanStack Query, Zustand, ECharts |
+| 3D | Three.js, React Three Fiber, Drei, Blender |
+| Observability | OpenTelemetry, Jaeger, Prometheus, Grafana |
+| Testing | Go race and property tests, xUnit, Testcontainers, pytest, Playwright, k6 |
+| Delivery | Docker Compose, GitHub Actions, Terraform template for Azure (never applied) |
 
 ## Run the factory
 
@@ -63,7 +119,7 @@ The simulator and gateway run separate processes from a shared Go binary. Each c
 | Historical playback | Scrub a fixed snapshot of the last 900 cycles at 0.5× to 4×. |
 | Observability | Inspect batch timing, acknowledgments, disk capacity, recent twin frame times and queue trends. |
 
-The [Blender source](assets/models/build.py) rebuilds the original 40 × 24 m GLB with `blender -b --factory-startup -P assets/models/build.py`. The dashboard uses React 19, strict TypeScript, Vite, React Three Fiber, Drei, ECharts, TanStack Query, Zustand, Tailwind and Motion.
+The [Blender source](assets/models/build.py) rebuilds the original 40 × 24 m GLB with `blender -b --factory-startup -P assets/models/build.py`. Regenerate the images above with `node record.mjs` and `node screenshots.mjs` in `apps/dashboard`.
 
 ## Optional services
 
