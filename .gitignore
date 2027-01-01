@@ -5,6 +5,7 @@
 /edge-gateway
 
 .venv/
+.serena/
 node_modules/
 bin/
 obj/

@@ -344,6 +344,20 @@ progress {
   width: calc(100% - 36px);
   margin: 18px;
   height: 6px;
+  appearance: none;
+  background: var(--line);
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--green);
+}
+progress::-moz-progress-bar {
+  background: var(--green);
+}
+.follow {
+  margin: 12px 18px 18px;
 }
 .numbers {
   grid-template-columns: repeat(3, 1fr);
@@ -353,6 +367,89 @@ progress {
 }
 .numbers strong {
   font-size: 22px;
+}
+form input {
+  flex: 1;
+  min-width: min(260px, 100%);
+}
+.answer {
+  color: #f1f4f7;
+  max-width: 75ch;
+}
+code {
+  font: 12px var(--mono);
+}
+p a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 14px;
+  color: #78a8ff;
+}
+.evidence,
+.scenarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.evidence {
+  margin: 0 18px;
+}
+.evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.scenarios li {
+  display: flex;
+  gap: 16px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+.scenarios li > button {
+  align-self: start;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.scenarios h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 600;
+}
+.scenarios dl {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 75ch);
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+dt,
+.scenarios small,
+.skipped {
+  color: var(--muted);
+}
+.scenarios .passed {
+  color: var(--green);
+}
+.scenarios .failed {
+  color: #fa647a;
+}
+.scenarios .running {
+  color: #78a8ff;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .drawer {
   position: fixed;

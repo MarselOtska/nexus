@@ -1,6 +1,10 @@
 """Run only against the disposable local Compose project."""
 
-import json, os, subprocess, time, urllib.request as http
+import json
+import os
+import subprocess
+import time
+import urllib.request as http
 from http.client import HTTPException
 
 

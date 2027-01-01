@@ -1,0 +1,1516 @@
+{
+  "recorded_at": "2026-12-31T09:25:05.863005+00:00",
+  "host": "macOS-27.3.1-arm64-arm-64bit",
+  "seed": 42,
+  "source_revision": "2ca280d895cbab1e8ea91984dcd1d2424600a538",
+  "working_tree_modified": true,
+  "docker": "29.8.2",
+  "trials": [
+    {
+      "machines": 10,
+      "warmup_seconds": 10,
+      "measurement_seconds": 30.812101042,
+      "accepted_events_per_second": 9.736434383071435,
+      "acknowledged_events_per_second": 9.736434383071435,
+      "pending_at_measurement_end": 0,
+      "reconciled_ids": 420,
+      "generated_to_insert_ms": {
+        "samples": 300,
+        "p50": 21.014000000000003,
+        "p95": 39.29559999999999,
+        "p99": 72.18154
+      },
+      "upload_roundtrip_ms": [
+        7.154,
+        43.217,
+        116.78
+      ],
+      "resource_samples": [
+        {
+          "elapsed": 0.14,
+          "containers": [
+            {
+              "BlockIO": "23.1MB / 0B",
+              "CPUPerc": "1.17%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.54%",
+              "MemUsage": "42.96MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "104kB / 127kB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "10.7MB / 12.3kB",
+              "CPUPerc": "0.07%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.469MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "67.5kB / 64.2kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "32.9MB / 59.1MB",
+              "CPUPerc": "1.59%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.29%",
+              "MemUsage": "23.03MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "112kB / 36.6kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.72MB / 983kB",
+              "CPUPerc": "0.78%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.10%",
+              "MemUsage": "8.004MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "73.7kB / 80.3kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "0B / 979kB",
+              "CPUPerc": "0.15%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.07%",
+              "MemUsage": "5.766MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "5.45kB / 61kB",
+              "PIDs": "8"
+            }
+          ]
+        },
+        {
+          "elapsed": 4.18,
+          "containers": [
+            {
+              "BlockIO": "23.1MB / 0B",
+              "CPUPerc": "0.98%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.54%",
+              "MemUsage": "43.06MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "131kB / 163kB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "10.7MB / 12.3kB",
+              "CPUPerc": "0.02%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.461MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "87.3kB / 83.7kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "32.9MB / 59.2MB",
+              "CPUPerc": "1.48%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.29%",
+              "MemUsage": "22.87MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "146kB / 44.7kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.72MB / 1.25MB",
+              "CPUPerc": "0.55%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.09%",
+              "MemUsage": "7.441MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "94.5kB / 101kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "0B / 1.25MB",
+              "CPUPerc": "0.16%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.07%",
+              "MemUsage": "5.812MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "6.64kB / 79.7kB",
+              "PIDs": "8"
+            }
+          ]
+        },
+        {
+          "elapsed": 8.23,
+          "containers": [
+            {
+              "BlockIO": "23.1MB / 0B",
+              "CPUPerc": "2.38%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.54%",
+              "MemUsage": "43.33MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "158kB / 200kB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "10.7MB / 16.4kB",
+              "CPUPerc": "0.02%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.461MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "107kB / 103kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "32.9MB / 59.3MB",
+              "CPUPerc": "1.32%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.29%",
+              "MemUsage": "23.25MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "188kB / 54.8kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.72MB / 1.54MB",
+              "CPUPerc": "0.65%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.10%",
+              "MemUsage": "8.398MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "115kB / 121kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "0B / 1.46MB",
+              "CPUPerc": "0.20%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.09%",
+              "MemUsage": "7.047MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "7.54kB / 93.5kB",
+              "PIDs": "10"
+            }
+          ]
+        },
+        {
+          "elapsed": 12.32,
+          "containers": [
+            {
+              "BlockIO": "23.1MB / 0B",
+              "CPUPerc": "1.43%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.54%",
+              "MemUsage": "43.3MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "178kB / 227kB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "10.7MB / 20.5kB",
+              "CPUPerc": "0.36%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.219MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "127kB / 123kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "32.9MB / 59.4MB",
+              "CPUPerc": "3.28%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.29%",
+              "MemUsage": "23.38MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "222kB / 62.8kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.72MB / 1.81MB",
+              "CPUPerc": "3.06%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.11%",
+              "MemUsage": "8.754MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "136kB / 141kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "0B / 1.81MB",
+              "CPUPerc": "1.18%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.09%",
+              "MemUsage": "7.586MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "9.03kB / 117kB",
+              "PIDs": "10"
+            }
+          ]
+        },
+        {
+          "elapsed": 16.42,
+          "containers": [
+            {
+              "BlockIO": "23.1MB / 0B",
+              "CPUPerc": "1.24%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.54%",
+              "MemUsage": "43.33MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "212kB / 272kB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "10.7MB / 20.5kB",
+              "CPUPerc": "0.06%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.223MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "142kB / 137kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "32.9MB / 59.5MB",
+              "CPUPerc": "2.40%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.30%",
+              "MemUsage": "23.68MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "256kB / 70.9kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.72MB / 2.13MB",
+              "CPUPerc": "0.91%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.12%",
+              "MemUsage": "9.242MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "157kB / 161kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "0B / 2.12MB",
+              "CPUPerc": "0.16%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.09%",
+              "MemUsage": "7.422MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "10.2kB / 135kB",
+              "PIDs": "10"
+            }
+          ]
+        },
+        {
+          "elapsed": 20.58,
+          "containers": [
+            {
+              "BlockIO": "41MB / 0B",
+              "CPUPerc": "1.35%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.55%",
+              "MemUsage": "44.32MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "240kB / 309kB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "10.7MB / 24.6kB",
+              "CPUPerc": "0.02%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.234MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "166kB / 162kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "33.5MB / 59.9MB",
+              "CPUPerc": "1.61%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.29%",
+              "MemUsage": "23.3MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "290kB / 79kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.76MB / 2.46MB",
+              "CPUPerc": "0.83%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.11%",
+              "MemUsage": "8.781MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "178kB / 182kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "49.2kB / 2.36MB",
+              "CPUPerc": "0.23%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.09%",
+              "MemUsage": "7.543MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "11.1kB / 149kB",
+              "PIDs": "10"
+            }
+          ]
+        },
+        {
+          "elapsed": 24.64,
+          "containers": [
+            {
+              "BlockIO": "41.6MB / 0B",
+              "CPUPerc": "1.15%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.56%",
+              "MemUsage": "44.64MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "267kB / 345kB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "10.7MB / 28.7kB",
+              "CPUPerc": "0.03%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.48MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "186kB / 181kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "33.5MB / 60MB",
+              "CPUPerc": "2.33%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.30%",
+              "MemUsage": "23.63MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "324kB / 87.1kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.77MB / 2.79MB",
+              "CPUPerc": "1.24%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.11%",
+              "MemUsage": "8.734MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "198kB / 202kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "65.5kB / 2.7MB",
+              "CPUPerc": "0.28%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.10%",
+              "MemUsage": "7.809MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "12.3kB / 168kB",
+              "PIDs": "10"
+            }
+          ]
+        },
+        {
+          "elapsed": 28.75,
+          "containers": [
+            {
+              "BlockIO": "41.6MB / 0B",
+              "CPUPerc": "1.16%",
+              "Container": "6c147435bff4890ea454fbff7415bcfbdd67c8853dd9722cb01e9384b5f46dfe",
+              "ID": "6c147435bff4",
+              "MemPerc": "0.56%",
+              "MemUsage": "44.69MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-api-1",
+              "NetIO": "294kB / 382kB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "10.7MB / 28.7kB",
+              "CPUPerc": "0.06%",
+              "Container": "0cd32c3e0998ce7b4e719fed449ffbfec1bcd0989e5445c2736bc9e1c34c74ad",
+              "ID": "0cd32c3e0998",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.996MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-broker-1",
+              "NetIO": "206kB / 201kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "33.5MB / 60.1MB",
+              "CPUPerc": "1.86%",
+              "Container": "9f374bf6001083fa7c76850ee8c9f1b985d3f8e85c72601b0290841321cba0c0",
+              "ID": "9f374bf60010",
+              "MemPerc": "0.29%",
+              "MemUsage": "23.58MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-db-1",
+              "NetIO": "350kB / 93.1kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "2.79MB / 3.14MB",
+              "CPUPerc": "2.98%",
+              "Container": "495dc6930e7d837d6f21ae3bd132487a7538ce0e40a2103a0e9a2898ca4fbec2",
+              "ID": "495dc6930e7d",
+              "MemPerc": "0.12%",
+              "MemUsage": "9.609MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-gateway-1",
+              "NetIO": "219kB / 222kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "65.5kB / 3.13MB",
+              "CPUPerc": "0.40%",
+              "Container": "1d93cf29c6ba459c240d59d74e1320aa41f9a782cf9a7e148790e5d78426b50f",
+              "ID": "1d93cf29c6ba",
+              "MemPerc": "0.10%",
+              "MemUsage": "8.383MiB / 7.816GiB",
+              "Name": "nexus-scale-0bd7837e85-simulator-1",
+              "NetIO": "13.8kB / 191kB",
+              "PIDs": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "machines": 100,
+      "warmup_seconds": 10,
+      "measurement_seconds": 30.92154933399999,
+      "accepted_events_per_second": 97.01971811293849,
+      "acknowledged_events_per_second": 97.01971811293849,
+      "pending_at_measurement_end": 0,
+      "reconciled_ids": 4200,
+      "generated_to_insert_ms": {
+        "samples": 3000,
+        "p50": 24.8035,
+        "p95": 38.23794999999999,
+        "p99": 42.54765
+      },
+      "upload_roundtrip_ms": [
+        17.23,
+        26.781,
+        93.768
+      ],
+      "resource_samples": [
+        {
+          "elapsed": 0.28,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "1.24%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.58%",
+              "MemUsage": "46.5MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "802kB / 1.09MB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "9.66MB / 8.19kB",
+              "CPUPerc": "0.03%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.352MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "582kB / 578kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "29.1MB / 59.7MB",
+              "CPUPerc": "2.24%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.30%",
+              "MemUsage": "24.24MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "967kB / 210kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "3.23MB / 2.93MB",
+              "CPUPerc": "0.92%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.12%",
+              "MemUsage": "9.996MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "620kB / 674kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "0B / 2.94MB",
+              "CPUPerc": "0.30%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.12%",
+              "MemUsage": "9.98MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "8.55kB / 572kB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 4.33,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "1.26%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.58%",
+              "MemUsage": "46.54MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "1.05MB / 1.42MB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "9.66MB / 12.3kB",
+              "CPUPerc": "0.03%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.352MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "761kB / 757kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "29.1MB / 60.3MB",
+              "CPUPerc": "2.07%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.31%",
+              "MemUsage": "25.11MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "1.37MB / 292kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "3.23MB / 4.03MB",
+              "CPUPerc": "0.93%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.13%",
+              "MemUsage": "10.15MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "810kB / 854kB",
+              "PIDs": "13"
+            },
+            {
+              "BlockIO": "16.4kB / 3.76MB",
+              "CPUPerc": "0.70%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.12%",
+              "MemUsage": "9.77MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "10.2kB / 705kB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 8.39,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "2.71%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.60%",
+              "MemUsage": "48.29MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "1.29MB / 1.75MB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "9.66MB / 16.4kB",
+              "CPUPerc": "0.06%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.473MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "938kB / 935kB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "29.1MB / 60.9MB",
+              "CPUPerc": "2.60%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.32%",
+              "MemUsage": "25.23MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "1.69MB / 358kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "3.23MB / 6.45MB",
+              "CPUPerc": "1.38%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.13%",
+              "MemUsage": "10.1MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "998kB / 1.03MB",
+              "PIDs": "14"
+            },
+            {
+              "BlockIO": "16.4kB / 6.14MB",
+              "CPUPerc": "1.59%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.13%",
+              "MemUsage": "10.26MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "12.4kB / 880kB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 12.5,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "3.00%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.60%",
+              "MemUsage": "48.33MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "1.53MB / 2.09MB",
+              "PIDs": "28"
+            },
+            {
+              "BlockIO": "9.66MB / 20.5kB",
+              "CPUPerc": "0.09%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.352MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "1.12MB / 1.11MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "29.1MB / 61.2MB",
+              "CPUPerc": "2.39%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.32%",
+              "MemUsage": "25.41MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "1.93MB / 408kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "3.23MB / 7.78MB",
+              "CPUPerc": "1.56%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.13%",
+              "MemUsage": "10.54MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "1.19MB / 1.21MB",
+              "PIDs": "14"
+            },
+            {
+              "BlockIO": "16.4kB / 7.78MB",
+              "CPUPerc": "0.97%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.13%",
+              "MemUsage": "10.24MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "15.2kB / 1.1MB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 16.59,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "2.39%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.65%",
+              "MemUsage": "51.82MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "1.77MB / 2.42MB",
+              "PIDs": "28"
+            },
+            {
+              "BlockIO": "9.66MB / 20.5kB",
+              "CPUPerc": "0.05%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.109MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "1.25MB / 1.25MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "31.5MB / 64.9MB",
+              "CPUPerc": "6.41%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.32%",
+              "MemUsage": "25.93MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "2.32MB / 490kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "3.6MB / 9.18MB",
+              "CPUPerc": "2.17%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.15%",
+              "MemUsage": "11.73MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "1.38MB / 1.39MB",
+              "PIDs": "14"
+            },
+            {
+              "BlockIO": "406kB / 9.18MB",
+              "CPUPerc": "0.51%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.14%",
+              "MemUsage": "10.97MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "17.4kB / 1.28MB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 20.68,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "2.75%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.67%",
+              "MemUsage": "53.99MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "2.02MB / 2.75MB",
+              "PIDs": "28"
+            },
+            {
+              "BlockIO": "9.66MB / 24.6kB",
+              "CPUPerc": "0.04%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.113MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "1.43MB / 1.43MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "31.5MB / 65.4MB",
+              "CPUPerc": "4.23%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.33%",
+              "MemUsage": "26.07MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "2.64MB / 556kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "7.16MB / 11.7MB",
+              "CPUPerc": "2.75%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.14%",
+              "MemUsage": "11.47MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "1.56MB / 1.57MB",
+              "PIDs": "14"
+            },
+            {
+              "BlockIO": "3.96MB / 11.7MB",
+              "CPUPerc": "0.78%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.14%",
+              "MemUsage": "11.46MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "19.7kB / 1.45MB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 24.79,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "1.36%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.70%",
+              "MemUsage": "56.11MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "2.26MB / 3.08MB",
+              "PIDs": "28"
+            },
+            {
+              "BlockIO": "9.66MB / 28.7kB",
+              "CPUPerc": "0.09%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.03%",
+              "MemUsage": "2.352MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "1.65MB / 1.65MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "31.5MB / 65.9MB",
+              "CPUPerc": "2.95%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.33%",
+              "MemUsage": "26.6MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "2.96MB / 622kB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "7.34MB / 13.3MB",
+              "CPUPerc": "1.84%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.14%",
+              "MemUsage": "11.03MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "1.75MB / 1.75MB",
+              "PIDs": "14"
+            },
+            {
+              "BlockIO": "4.14MB / 12.9MB",
+              "CPUPerc": "0.55%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.14%",
+              "MemUsage": "11.52MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "21.3kB / 1.59MB",
+              "PIDs": "13"
+            }
+          ]
+        },
+        {
+          "elapsed": 28.86,
+          "containers": [
+            {
+              "BlockIO": "34.5MB / 0B",
+              "CPUPerc": "2.15%",
+              "Container": "79b06e846b727328aff9a8e3c4e22506ffec411f674cf7fadf7d4dc4b0662910",
+              "ID": "79b06e846b72",
+              "MemPerc": "0.73%",
+              "MemUsage": "58.74MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-api-1",
+              "NetIO": "2.5MB / 3.41MB",
+              "PIDs": "28"
+            },
+            {
+              "BlockIO": "9.66MB / 28.7kB",
+              "CPUPerc": "0.05%",
+              "Container": "9952433d12b047bd6c7572838c1fa6d86e4145d3f3c6455e91d87cf421005c37",
+              "ID": "9952433d12b0",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.988MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-broker-1",
+              "NetIO": "1.83MB / 1.83MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "31.5MB / 66.4MB",
+              "CPUPerc": "3.98%",
+              "Container": "7b15413539e7140d0a7cb722e804326dac546d4957fa20361a785efc7e1c7c7d",
+              "ID": "7b15413539e7",
+              "MemPerc": "0.36%",
+              "MemUsage": "28.64MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-db-1",
+              "NetIO": "3.28MB / 688kB",
+              "PIDs": "9"
+            },
+            {
+              "BlockIO": "7.45MB / 14.9MB",
+              "CPUPerc": "2.02%",
+              "Container": "46dc5e0105ff30aa590df3dddc7ae0bf143600c7805360c2f19fe9c81c5c917d",
+              "ID": "46dc5e0105ff",
+              "MemPerc": "0.14%",
+              "MemUsage": "10.84MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-gateway-1",
+              "NetIO": "1.94MB / 1.93MB",
+              "PIDs": "14"
+            },
+            {
+              "BlockIO": "4.25MB / 14.5MB",
+              "CPUPerc": "1.14%",
+              "Container": "13722291e51385c747e9f705b2c652a7319efaa2ce1a8c1c8ec56da053599e8f",
+              "ID": "13722291e513",
+              "MemPerc": "0.13%",
+              "MemUsage": "10.46MiB / 7.816GiB",
+              "Name": "nexus-scale-402eb80039-simulator-1",
+              "NetIO": "23.5kB / 1.76MB",
+              "PIDs": "13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "machines": 1000,
+      "warmup_seconds": 10,
+      "measurement_seconds": 30.962921249999994,
+      "accepted_events_per_second": 968.900826823632,
+      "acknowledged_events_per_second": 952.7524797099048,
+      "pending_at_measurement_end": 900,
+      "reconciled_ids": 43000,
+      "generated_to_insert_ms": {
+        "samples": 30000,
+        "p50": 238.69650000000001,
+        "p95": 415.02254999999997,
+        "p99": 467.92213000000004
+      },
+      "upload_roundtrip_ms": [
+        13.091,
+        25.752,
+        48.452
+      ],
+      "resource_samples": [
+        {
+          "elapsed": 0.27,
+          "containers": [
+            {
+              "BlockIO": "11.8MB / 0B",
+              "CPUPerc": "9.97%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.65%",
+              "MemUsage": "52.02MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "9.07MB / 12.4MB",
+              "PIDs": "31"
+            },
+            {
+              "BlockIO": "9.72MB / 8.19kB",
+              "CPUPerc": "0.10%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.992MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "6.11MB / 6.1MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "7.73MB / 93.3MB",
+              "CPUPerc": "8.66%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.44%",
+              "MemUsage": "34.87MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "11.9MB / 2.48MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "4.28MB / 43.2MB",
+              "CPUPerc": "6.40%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.15%",
+              "MemUsage": "11.75MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "7.01MB / 11.4MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "16.4kB / 37.9MB",
+              "CPUPerc": "3.36%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.17%",
+              "MemUsage": "13.38MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "15.6kB / 6.53MB",
+              "PIDs": "14"
+            }
+          ]
+        },
+        {
+          "elapsed": 4.31,
+          "containers": [
+            {
+              "BlockIO": "11.8MB / 0B",
+              "CPUPerc": "13.69%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.65%",
+              "MemUsage": "51.92MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "11.5MB / 15.7MB",
+              "PIDs": "31"
+            },
+            {
+              "BlockIO": "9.72MB / 451kB",
+              "CPUPerc": "0.09%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.98MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "8.29MB / 8.28MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "7.73MB / 98.4MB",
+              "CPUPerc": "13.53%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.48%",
+              "MemUsage": "38.4MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "15.1MB / 3.14MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "4.28MB / 58.7MB",
+              "CPUPerc": "7.18%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.15%",
+              "MemUsage": "12.16MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "8.87MB / 13.2MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "16.4kB / 47.3MB",
+              "CPUPerc": "2.89%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.17%",
+              "MemUsage": "13.61MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "18.7kB / 7.83MB",
+              "PIDs": "14"
+            }
+          ]
+        },
+        {
+          "elapsed": 8.39,
+          "containers": [
+            {
+              "BlockIO": "11.8MB / 0B",
+              "CPUPerc": "9.71%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.65%",
+              "MemUsage": "51.68MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "13.9MB / 19MB",
+              "PIDs": "31"
+            },
+            {
+              "BlockIO": "9.72MB / 455kB",
+              "CPUPerc": "0.09%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.98MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "10MB / 10MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "7.73MB / 119MB",
+              "CPUPerc": "11.34%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.51%",
+              "MemUsage": "40.62MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "17.5MB / 3.64MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "4.28MB / 75.8MB",
+              "CPUPerc": "6.57%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.15%",
+              "MemUsage": "11.79MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "10.7MB / 14.9MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "16.4kB / 68.3MB",
+              "CPUPerc": "3.95%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.17%",
+              "MemUsage": "13.87MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "23.8kB / 10MB",
+              "PIDs": "15"
+            }
+          ]
+        },
+        {
+          "elapsed": 12.48,
+          "containers": [
+            {
+              "BlockIO": "11.8MB / 0B",
+              "CPUPerc": "8.67%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.65%",
+              "MemUsage": "51.69MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "15.6MB / 21.3MB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "9.72MB / 459kB",
+              "CPUPerc": "0.20%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.969MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "11.8MB / 11.8MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "9.65MB / 146MB",
+              "CPUPerc": "10.70%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.55%",
+              "MemUsage": "43.64MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "21.1MB / 4.38MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "9.9MB / 93.7MB",
+              "CPUPerc": "10.71%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.15%",
+              "MemUsage": "12.24MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "12.6MB / 16.5MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "5.51MB / 85.6MB",
+              "CPUPerc": "3.92%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.17%",
+              "MemUsage": "13.7MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "27.9kB / 11.8MB",
+              "PIDs": "15"
+            }
+          ]
+        },
+        {
+          "elapsed": 16.55,
+          "containers": [
+            {
+              "BlockIO": "12.6MB / 0B",
+              "CPUPerc": "9.19%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.64%",
+              "MemUsage": "51.46MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "18.5MB / 25.3MB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "9.72MB / 459kB",
+              "CPUPerc": "0.07%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.98MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "13.5MB / 13.5MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "10.1MB / 151MB",
+              "CPUPerc": "8.19%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.60%",
+              "MemUsage": "47.84MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "24.4MB / 5.06MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "9.97MB / 114MB",
+              "CPUPerc": "6.58%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.15%",
+              "MemUsage": "11.99MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "14.5MB / 18.3MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "5.53MB / 97.8MB",
+              "CPUPerc": "2.97%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.19%",
+              "MemUsage": "15.5MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "30.8kB / 13.1MB",
+              "PIDs": "15"
+            }
+          ]
+        },
+        {
+          "elapsed": 20.68,
+          "containers": [
+            {
+              "BlockIO": "12.6MB / 0B",
+              "CPUPerc": "8.45%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.64%",
+              "MemUsage": "51.23MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "20.8MB / 28.5MB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "9.72MB / 463kB",
+              "CPUPerc": "0.07%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.992MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "15.3MB / 15.3MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "10.1MB / 156MB",
+              "CPUPerc": "9.25%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.64%",
+              "MemUsage": "51.59MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "27.4MB / 5.68MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "9.98MB / 134MB",
+              "CPUPerc": "5.50%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.16%",
+              "MemUsage": "12.63MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "16.3MB / 20MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "5.53MB / 118MB",
+              "CPUPerc": "3.07%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.18%",
+              "MemUsage": "14.11MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "34.9kB / 14.8MB",
+              "PIDs": "15"
+            }
+          ]
+        },
+        {
+          "elapsed": 24.73,
+          "containers": [
+            {
+              "BlockIO": "12.6MB / 0B",
+              "CPUPerc": "8.51%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.64%",
+              "MemUsage": "51.5MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "23.2MB / 31.7MB",
+              "PIDs": "29"
+            },
+            {
+              "BlockIO": "9.72MB / 467kB",
+              "CPUPerc": "0.08%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.98MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "17MB / 17MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "10.1MB / 177MB",
+              "CPUPerc": "14.54%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.67%",
+              "MemUsage": "53.44MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "29.9MB / 6.19MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "9.98MB / 160MB",
+              "CPUPerc": "5.79%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.15%",
+              "MemUsage": "12.24MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "18.2MB / 21.7MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "5.53MB / 146MB",
+              "CPUPerc": "4.29%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.16%",
+              "MemUsage": "12.55MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "40kB / 17MB",
+              "PIDs": "15"
+            }
+          ]
+        },
+        {
+          "elapsed": 28.89,
+          "containers": [
+            {
+              "BlockIO": "12.6MB / 0B",
+              "CPUPerc": "10.54%",
+              "Container": "cc1769f5ebe5766414c62184328affc54ec8f0345af851812137f92c96d97d52",
+              "ID": "cc1769f5ebe5",
+              "MemPerc": "0.64%",
+              "MemUsage": "51.3MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-api-1",
+              "NetIO": "25.5MB / 34.9MB",
+              "PIDs": "30"
+            },
+            {
+              "BlockIO": "9.72MB / 467kB",
+              "CPUPerc": "0.09%",
+              "Container": "f4d3f961d447722566e3f5a09b51dfbcb6c3532f3dc0b54593fc2c5a2b960c7b",
+              "ID": "f4d3f961d447",
+              "MemPerc": "0.02%",
+              "MemUsage": "1.992MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-broker-1",
+              "NetIO": "18.8MB / 18.8MB",
+              "PIDs": "1"
+            },
+            {
+              "BlockIO": "10.1MB / 182MB",
+              "CPUPerc": "9.88%",
+              "Container": "26fef199ed8293194397aa30271a57fceae2bddd7b2fe4a8a048c4a642eb47d0",
+              "ID": "26fef199ed82",
+              "MemPerc": "0.71%",
+              "MemUsage": "56.97MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-db-1",
+              "NetIO": "33.5MB / 6.95MB",
+              "PIDs": "7"
+            },
+            {
+              "BlockIO": "9.98MB / 186MB",
+              "CPUPerc": "6.51%",
+              "Container": "115047f09c1c75fba3d3c829eab6cb3ff623625e010a3237b573b04b0ce07da8",
+              "ID": "115047f09c1c",
+              "MemPerc": "0.16%",
+              "MemUsage": "12.69MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-gateway-1",
+              "NetIO": "20.1MB / 23.4MB",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "5.53MB / 165MB",
+              "CPUPerc": "4.44%",
+              "Container": "366f79ed2d1e8720f49917527112dd9119f471f47e5580a9ebf27a29ed28dad9",
+              "ID": "366f79ed2d1e",
+              "MemPerc": "0.17%",
+              "MemUsage": "13.53MiB / 7.816GiB",
+              "Name": "nexus-scale-310d44e06f-simulator-1",
+              "NetIO": "42.6kB / 18.3MB",
+              "PIDs": "15"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

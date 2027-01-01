@@ -1,6 +1,9 @@
 """Compare a complete committed edge prefix with destination IDs."""
 
-import os, json, time, urllib.request as http
+import json
+import os
+import time
+import urllib.request as http
 
 
 def get(path, api=False):

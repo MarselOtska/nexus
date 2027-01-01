@@ -7,12 +7,18 @@ import (
 	"encoding/json"
 	"fmt"
 	mqtt "github.com/eclipse/paho.mqtt.golang"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 	"log"
 	"math/rand"
 	"net/http"
 	"os"
 	"slices"
 	"strconv"
+	"sync"
 	"sync/atomic"
 	"syscall"
 	"time"
@@ -24,9 +30,63 @@ var duplicates, rejected, lastUpload, latency, lastSeen, throughput atomic.Int64
 var down atomic.Bool
 var brokerPausedUntil, restarts atomic.Int64
 var restartWorker = make(chan bool, 1)
-var injectUntil atomic.Int64
+var injectUntil, reordered atomic.Int64
+var reorder atomic.Bool
+var started = time.Now().Unix()
+var uploads window
+var batchSize, interval = 40, time.Second
 var link mqtt.Client
 var client = &http.Client{Timeout: 5 * time.Second}
+
+// configure applies the isolated benchmark profile. The demo leaves these unset.
+func configure() {
+	number := func(key string, low, high, fallback int) int {
+		if n, e := strconv.Atoi(os.Getenv(key)); e == nil && n >= low && n <= high {
+			return n
+		}
+		return fallback
+	}
+	batchSize = number("UPLOAD_BATCH", 1, 100, 40)
+	interval = time.Duration(number("UPLOAD_INTERVAL_MS", 1, 60000, 1000)) * time.Millisecond
+	if size := number("FLEET_SIZE", 1, 1000, 0); size > 0 {
+		fleet = make([]string, size)
+		for i := range fleet {
+			fleet[i] = fmt.Sprintf("fixture-%04d", i)
+		}
+	}
+}
+
+// window keeps the latest upload round trips for percentile estimates.
+type window struct {
+	sync.Mutex
+	values []int64
+	next   int
+}
+
+func (l *window) add(v int64) {
+	l.Lock()
+	defer l.Unlock()
+	if len(l.values) < 256 {
+		l.values = append(l.values, v)
+		return
+	}
+	l.values[l.next] = v
+	l.next = (l.next + 1) % 256
+}
+
+// percentiles returns nearest-rank p50, p95 and p99 in milliseconds.
+func (l *window) percentiles() [3]float64 {
+	l.Lock()
+	sorted := slices.Sorted(slices.Values(l.values))
+	l.Unlock()
+	var out [3]float64
+	for i, p := range []int{50, 95, 99} {
+		if n := len(sorted); n > 0 {
+			out[i] = float64(sorted[(n*p+99)/100-1]) / 1000
+		}
+	}
+	return out
+}
 
 type sample struct {
 	EventId, MachineId, FactoryId, StreamEpoch, CorrelationId, Status     string
@@ -88,11 +148,13 @@ func (s site) receive(c mqtt.Client, m mqtt.Message) {
 		seen[v.MachineId] = true
 		cycle = v.SequenceNumber
 	}
+	_, span := tracer.Start(context.Background(), "mqtt.receive", trace.WithAttributes(attribute.Int64("cycle", cycle), attribute.Int("events", len(batch))))
+	defer span.End()
 	maxPending, _ := strconv.ParseInt(os.Getenv("MAX_PENDING"), 10, 64)
-	if maxPending < 10 {
+	if maxPending < int64(len(fleet)) {
 		maxPending = 100000
 	}
-	if available() < 64<<20 || count(s.edge, "SELECT count(*) FROM events WHERE acked=0")+10 > maxPending {
+	if available() < 64<<20 || count(s.edge, "SELECT count(*) FROM events WHERE acked=0")+int64(len(fleet)) > maxPending {
 		log.Print("backpressure: retaining cycle at source")
 		m.Ack()
 		return
@@ -148,7 +210,7 @@ func (s site) simulate(ctx context.Context, c mqtt.Client) {
 			if len(pending(s.edge, 1)) == 0 {
 				s.generate(time.Now())
 			}
-			batch := pending(s.edge, 10)
+			batch := pending(s.edge, len(fleet))
 			if len(batch) > 0 {
 				body, e := json.Marshal(batch)
 				check(e)
@@ -163,21 +225,45 @@ func (s site) simulate(ctx context.Context, c mqtt.Client) {
 	}
 }
 func (s site) upload(ctx context.Context) error {
-	batch := pending(s.edge, 40)
+	batch := pending(s.edge, batchSize)
+	if reorder.Load() {
+		// Wait for a full batch, then deliver its newer half before its older half.
+		if len(batch) < batchSize {
+			return nil
+		}
+		half := len(batch) / 2
+		if e := s.send(ctx, batch[half:]); e != nil {
+			return e
+		}
+		reorder.Store(false)
+		reordered.Add(1)
+		batch = batch[:half]
+	}
+	return s.send(ctx, batch)
+}
+func (s site) send(ctx context.Context, batch []json.RawMessage) (err error) {
 	if len(batch) == 0 {
 		return nil
 	}
+	ctx, span := tracer.Start(ctx, "edge.upload", trace.WithSpanKind(trace.SpanKindClient), trace.WithAttributes(attribute.Int("events", len(batch))))
+	defer func() {
+		if err != nil {
+			span.SetStatus(codes.Error, err.Error())
+		}
+		span.End()
+	}()
 	started := time.Now()
 	body, e := json.Marshal(batch)
 	if e != nil {
 		return e
 	}
-	req, e := http.NewRequestWithContext(ctx, "POST", "http://api:8080/api/v1/telemetry/batches", bytes.NewReader(body))
+	req, e := http.NewRequestWithContext(ctx, "POST", cloudAPI+"/api/v1/telemetry/batches", bytes.NewReader(body))
 	if e != nil {
 		return e
 	}
 	req.Header.Set("Authorization", "Bearer "+os.Getenv("TOKEN"))
 	req.Header.Set("Content-Type", "application/json")
+	otel.GetTextMapPropagator().Inject(ctx, propagation.HeaderCarrier(req.Header))
 	res, e := client.Do(req)
 	if e != nil {
 		return e
@@ -220,6 +306,7 @@ func (s site) upload(ctx context.Context) error {
 	duplicates.Add(reply.Duplicates)
 	rejected.Add(int64(len(reply.Rejected)))
 	latency.Store(time.Since(started).Microseconds())
+	uploads.add(latency.Load())
 	lastUpload.Store(time.Now().Unix())
 	throughput.Store(int64(len(reply.Accepted)))
 	if len(ids) > 0 {
@@ -228,7 +315,7 @@ func (s site) upload(ctx context.Context) error {
 	return nil
 }
 func (s site) worker(ctx context.Context, remote bool) {
-	delay := time.Second
+	delay, warmed := interval, false
 	for ctx.Err() == nil {
 		var err error
 		if !remote {
@@ -236,13 +323,19 @@ func (s site) worker(ctx context.Context, remote bool) {
 			err = s.syncBatch()
 		} else if !s.offline() {
 			err = s.upload(ctx)
+			if err == nil && !warmed {
+				warmed = true
+				if e := s.refreshMaintenance(ctx); e != nil {
+					log.Print(e)
+				}
+			}
 		}
 		down.Store(err != nil)
 		if err != nil {
 			log.Print(err)
-			delay = min(15*time.Second, delay*2)
+			delay = min(15*time.Second, max(delay, time.Second)*2)
 		} else {
-			delay = time.Second
+			delay = interval
 		}
 		wait := delay
 		if err != nil {

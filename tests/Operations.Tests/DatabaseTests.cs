@@ -29,10 +29,22 @@ public class DatabaseTests {
             client.DefaultRequestHeaders.Authorization=new AuthenticationHeaderValue("Bearer",info.Environment["TOKEN"]);
             Assert.Contains("factory-001",await client.GetStringAsync("/api/v1/factories"));
             Assert.Contains("telemetry/batches",await client.GetStringAsync("/openapi/v1.json"));
+            var maintenance=await client.GetStringAsync("/api/v1/maintenance");
+            Assert.Contains("motor-002",maintenance);
+            Assert.Contains("Simulated: ",maintenance);
+            Assert.Contains("Simulated: ",await client.GetStringAsync("/api/v1/machines/arm-001/maintenance"));
+            Assert.Contains("isolation-forest-v1",await client.GetStringAsync("/api/v1/models"));
+            var id="demo-001/fixture-0001/1";
+            var fixture=$$"""[{"eventId":"{{id}}","schemaVersion":1,"factoryId":"factory-001","streamEpoch":"demo-001","sequenceNumber":1,"correlationId":"cycle-1","timestamp":"2026-12-31T00:00:00Z","machineId":"fixture-0001","temperature":50,"vibration":1,"rpm":900,"powerKw":5,"operatingHours":1,"productionCount":1,"status":"running","fault":false,"synthetic":true}]""";
+            var body=(string json)=>new StringContent(json,System.Text.Encoding.UTF8,"application/json");
+            var refused=await (await client.PostAsync("/api/v1/telemetry/batches",body(fixture))).Content.ReadAsStringAsync();
+            Assert.Contains("\"rejected\":[0]",refused);
+            var stored=await (await client.PostAsync("/api/v1/telemetry/batches",body(fixture.Replace("fixture-0001","motor-001")))).Content.ReadAsStringAsync();
+            Assert.Contains("\"accepted\":[\"demo-001/motor-001/1\"]",stored);
             await using var conn=new NpgsqlConnection(container.GetConnectionString());
             await conn.OpenAsync();
-            await using var q=new NpgsqlCommand("SELECT count(*) FROM checkpoints",conn);
-            Assert.Equal(0L,await q.ExecuteScalarAsync());
+            await using var q=new NpgsqlCommand("SELECT count(*) FROM checkpoints WHERE stored=1 AND EXISTS(SELECT 1 FROM telemetry WHERE received IS NOT NULL)",conn);
+            Assert.Equal(1L,await q.ExecuteScalarAsync());
         }finally{if(!api.HasExited)api.Kill(true);}
     }
 }

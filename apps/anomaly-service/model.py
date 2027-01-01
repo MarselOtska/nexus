@@ -1,13 +1,14 @@
 """Synthetic reference experiment. All thresholds are fit before evaluation."""
 
-from time import perf_counter_ns
 import json
+from time import perf_counter_ns
+
 import numpy as np
 import pandas as pd
+from fastapi import FastAPI, HTTPException
 from river import anomaly
 from sklearn.ensemble import IsolationForest
-from sklearn.metrics import precision_recall_fscore_support, confusion_matrix
-from fastapi import FastAPI, HTTPException
+from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
 app = FastAPI()
 labels = ["temperature drift", "vibration", "power", "dropout", "range", "spike"]
@@ -45,6 +46,11 @@ def statistics(x):
     z = ((df - window.mean()) / std).abs().max(axis=1)
     ew = ((df - prior.ewm(span=30).mean()) / std).abs().max(axis=1)
     return np.maximum(z, ew).fillna(0).to_numpy()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 @app.post("/score")
@@ -98,14 +104,14 @@ def evaluate():
         for i, label in enumerate(labels, 1):
             hits = np.flatnonzero(np.asarray(pred)[truth == i])
             delays[label] = int(hits[0]) if hits.size else None
-        result[name] = dict(
-            precision=precision,
-            recall=recall,
-            f1=f1,
-            fpr=fp / (tn + fp),
-            delaySamples=delays,
-            p95Microseconds=float(np.percentile(times, 95)),
-        )
+        result[name] = {
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
+            "fpr": fp / (tn + fp),
+            "delaySamples": delays,
+            "p95Microseconds": float(np.percentile(times, 95)),
+        }
     return result
 
 

@@ -36,6 +36,8 @@ test("factory, selection, lab and history", async ({ page }) => {
   await page.getByPlaceholder("Search machines").fill("motor");
   await expect(page.locator("tbody tr")).toHaveCount(3);
   await button("Digital twin").click();
+  await button("Top view").click();
+  await button("Side view").click();
   await button("Toggle projection").click();
   await button("Reset camera").click();
   await button("AI intelligence").click();
@@ -43,6 +45,13 @@ test("factory, selection, lab and history", async ({ page }) => {
   await button("Last 30 minutes").click();
   await expect(page.getByText("Mean kW")).toBeVisible();
   await expect(page.getByText("isolation-forest")).toBeVisible();
+  await page
+    .getByLabel("Question", { exact: true })
+    .fill("Which machine used the most power in the last hour?");
+  await button("Ask").click();
+  await expect(
+    page.getByText("get_telemetry_summary", { exact: false }),
+  ).toBeVisible();
   await button("Resilience lab").click();
   try {
     await button("Disconnect for 60s").click();
@@ -74,6 +83,30 @@ test("factory, selection, lab and history", async ({ page }) => {
     await page.screenshot({ path: "test-results/view-" + width + ".png" });
   }
   expect(errors).toEqual([]);
+});
+
+test("all six resilience scenarios report verified outcomes", async ({
+  page,
+}) => {
+  test.setTimeout(300000);
+  await page.goto(origin);
+  await page
+    .getByRole("button", { name: "Resilience lab", exact: true })
+    .first()
+    .click();
+  try {
+    await page
+      .getByRole("button", { name: "Run all scenarios", exact: true })
+      .click();
+    for (const id of ["A", "B", "C", "D", "E", "F"]) {
+      await expect(page.locator(`[data-scenario="${id}"]`)).toHaveText(
+        "passed",
+        { timeout: 120000 },
+      );
+    }
+  } finally {
+    await page.request.post(origin + "/restore");
+  }
 });
 test("no WebGL or external keys", async ({ page }) => {
   await page.addInitScript(() => {

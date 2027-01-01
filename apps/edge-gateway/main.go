@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 	"time"
 )
@@ -27,7 +28,7 @@ func open(path string) *sql.DB {
 	d, e := sql.Open("sqlite3", path+"?_journal_mode=WAL&_synchronous=FULL&_busy_timeout=5000")
 	check(e)
 	d.SetMaxOpenConns(1)
-	_, e = d.Exec("CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,seq INTEGER,machine TEXT,data TEXT,acked INTEGER DEFAULT 0, UNIQUE(machine,seq)); CREATE INDEX IF NOT EXISTS cycle ON events(seq,machine); CREATE INDEX IF NOT EXISTS queue ON events(acked,seq); CREATE TABLE IF NOT EXISTS settings(until INTEGER); INSERT INTO settings SELECT 0 WHERE NOT EXISTS(SELECT 1 FROM settings)")
+	_, e = d.Exec("CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,seq INTEGER,machine TEXT,data TEXT,acked INTEGER DEFAULT 0, UNIQUE(machine,seq)); CREATE INDEX IF NOT EXISTS cycle ON events(seq,machine); CREATE INDEX IF NOT EXISTS queue ON events(acked,seq); CREATE TABLE IF NOT EXISTS settings(until INTEGER); INSERT INTO settings SELECT 0 WHERE NOT EXISTS(SELECT 1 FROM settings); CREATE TABLE IF NOT EXISTS runs(started INTEGER PRIMARY KEY, ended INTEGER, baseline INTEGER); CREATE TABLE IF NOT EXISTS cache(key TEXT PRIMARY KEY, data TEXT, fetched INTEGER)")
 	check(e)
 	return d
 }
@@ -106,6 +107,15 @@ func (s site) syncBatch() error {
 	}
 	return ack.Commit()
 }
+func linkMode(until, pending int64) string {
+	if until > time.Now().Unix() || down.Load() {
+		return "OFFLINE"
+	}
+	if pending > int64(len(fleet)) || (pending > 0 && time.Now().Unix()-lastUpload.Load() > 2) {
+		return "RECOVERING"
+	}
+	return "ONLINE"
+}
 func (s site) status(w http.ResponseWriter, r *http.Request) {
 	tx, e := s.edge.BeginTx(r.Context(), &sql.TxOptions{ReadOnly: true})
 	check(e)
@@ -122,16 +132,11 @@ func (s site) status(w http.ResponseWriter, r *http.Request) {
 	check(rows.Err())
 	var accepted, pending int64
 	var high, until, missing int64
-	check(tx.QueryRow("SELECT count(*),coalesce(sum(1-acked),0),coalesce(max(seq),0) FROM events").Scan(&accepted, &pending, &high))
+	check(tx.QueryRow("SELECT (SELECT count(*) FROM events),(SELECT count(*) FROM events WHERE acked=0),(SELECT coalesce(max(seq),0) FROM events)").Scan(&accepted, &pending, &high))
 	check(tx.QueryRow("SELECT until FROM settings").Scan(&until))
 	check(tx.QueryRow("SELECT coalesce(sum(gaps),0) FROM (SELECT max(seq)-count(*) gaps FROM events GROUP BY machine)").Scan(&missing))
 	check(tx.Commit())
-	mode := "ONLINE"
-	if until > time.Now().Unix() || down.Load() {
-		mode = "OFFLINE"
-	} else if pending > int64(len(fleet)) || (pending > 0 && time.Now().Unix()-lastUpload.Load() > 2) {
-		mode = "RECOVERING"
-	}
+	mode := linkMode(until, pending)
 	w.Header().Set("Content-Type", "application/json")
 
 	stored := accepted - pending
@@ -148,12 +153,15 @@ func (s site) status(w http.ResponseWriter, r *http.Request) {
 		"pending": pending, "accepted": accepted, "stored": stored, "machines": machines,
 		"duplicates": duplicates.Load(), "rejected": rejected.Load(), "uploadMs": float64(latency.Load()) / 1000,
 		"batch": rate, "freeBytes": available(), "remote": s.cloud == nil, "lastSeen": lastSeen.Load(),
-		"until": until, "missing": missing,
+		"until": until, "missing": missing, "started": started, "reordered": reordered.Load(),
+		"uploadPercentiles": uploads.percentiles(),
 	})
 }
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	flush := tracing(ctx)
+	configure()
 	s := site{edge: open("edge.db")}
 	defer s.edge.Close()
 	role := os.Getenv("ROLE")
@@ -178,18 +186,26 @@ func main() {
 			s.worker(ctx, role != "")
 		}
 	}()
+	// Tracing dependencies register debug pages on the default mux.
+	mux := http.NewServeMux()
 	if _, err := os.Stat("/web/index.html"); err == nil {
-		http.Handle("GET /", http.FileServer(http.Dir("/web")))
+		mux.Handle("GET /", http.FileServer(http.Dir("/web")))
 	} else {
-		http.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) { w.Write(page) })
+		mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) { w.Write(page) })
 	}
-	http.HandleFunc("GET /summary", s.summary)
-	http.HandleFunc("GET /metrics", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /summary", s.summary)
+	mux.HandleFunc("GET /metrics", func(w http.ResponseWriter, r *http.Request) {
 		diagnostics(w)
+		p := uploads.percentiles()
+		fmt.Fprintf(w, "nexus_reordered_total %d\nnexus_upload_window_seconds{quantile=\"0.5\"} %f\nnexus_upload_window_seconds{quantile=\"0.95\"} %f\nnexus_upload_window_seconds{quantile=\"0.99\"} %f\n", reordered.Load(), p[0]/1000, p[1]/1000, p[2]/1000)
 		fmt.Fprintf(w, "nexus_pending %d\nnexus_accepted %d\nnexus_duplicates_total %d\nnexus_rejected_total %d\nnexus_upload_seconds %f\nnexus_free_bytes %d\n", count(s.edge, "SELECT count(*) FROM events WHERE acked=0"), count(s.edge, "SELECT count(*) FROM events"), duplicates.Load(), rejected.Load(), float64(latency.Load())/1e6, available())
 	})
-	http.HandleFunc("GET /history", func(w http.ResponseWriter, r *http.Request) {
-		rows, e := s.edge.Query("SELECT data FROM events WHERE seq>(SELECT max(seq)-180 FROM events) ORDER BY seq,machine")
+	mux.HandleFunc("GET /history", func(w http.ResponseWriter, r *http.Request) {
+		cycles, _ := strconv.Atoi(r.URL.Query().Get("cycles"))
+		if cycles <= 0 {
+			cycles = 180
+		}
+		rows, e := s.edge.Query("SELECT data FROM events WHERE seq>(SELECT max(seq) FROM events)-? ORDER BY seq,machine", min(cycles, 900))
 		check(e)
 		defer rows.Close()
 		data := []json.RawMessage{}
@@ -201,9 +217,7 @@ func main() {
 		check(rows.Err())
 		json.NewEncoder(w).Encode(data)
 	})
-	_, err := s.edge.Exec("CREATE TABLE IF NOT EXISTS runs(started INTEGER PRIMARY KEY, ended INTEGER, baseline INTEGER)")
-	check(err)
-	http.HandleFunc("GET /runs", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /runs", func(w http.ResponseWriter, r *http.Request) {
 		rows, e := s.edge.Query("SELECT started,ended,baseline FROM runs ORDER BY started DESC LIMIT 20")
 		check(e)
 		defer rows.Close()
@@ -216,9 +230,21 @@ func main() {
 		check(rows.Err())
 		json.NewEncoder(w).Encode(data)
 	})
-	http.HandleFunc("GET /score", s.scores)
-	http.HandleFunc("GET /status", s.status)
-	http.HandleFunc("POST /{action}", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /assistant", s.assistant)
+	mux.HandleFunc("GET /anomalies", func(w http.ResponseWriter, r *http.Request) {
+		points := []evidence{}
+		for _, v := range s.window("", 30, true) {
+			points = append(points, cite(v))
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(points)
+	})
+	mux.HandleFunc("GET /maintenance/{id}", s.maintenance)
+	mux.HandleFunc("GET /reconcile", s.reconcile)
+	mux.HandleFunc("GET /health", s.health)
+	mux.HandleFunc("GET /score", s.scores)
+	mux.HandleFunc("GET /status", s.status)
+	mux.HandleFunc("POST /{action}", func(w http.ResponseWriter, r *http.Request) {
 		var until int64
 		switch r.PathValue("action") {
 		case "restart-worker":
@@ -226,6 +252,24 @@ func main() {
 			case restartWorker <- true:
 			default:
 			}
+			w.WriteHeader(204)
+			return
+		case "restart-gateway":
+			if role == "" {
+				http.Error(w, "The Go-only sandbox has no supervisor to restart it", 409)
+				return
+			}
+			w.WriteHeader(204)
+			// Exit without cleanup, like a crash. Compose restarts on failure and the
+			// committed SQLite rows are all that survives.
+			time.AfterFunc(200*time.Millisecond, func() { os.Exit(3) })
+			return
+		case "reorder":
+			if role == "" {
+				http.Error(w, "Reordering needs the HTTP upload path", 409)
+				return
+			}
+			reorder.Store(true)
 			w.WriteHeader(204)
 			return
 		case "pause-broker":
@@ -268,7 +312,7 @@ func main() {
 		w.WriteHeader(204)
 	})
 	log.Print("NEXUS http://127.0.0.1:8080")
-	server := http.Server{Addr: addr, Handler: http.NewCrossOriginProtection().Handler(http.DefaultServeMux), ReadHeaderTimeout: 5 * time.Second}
+	server := http.Server{Addr: addr, Handler: http.NewCrossOriginProtection().Handler(mux), ReadHeaderTimeout: 5 * time.Second}
 	go func() {
 		if err := server.ListenAndServe(); err != http.ErrServerClosed {
 			log.Print(err)
@@ -280,4 +324,5 @@ func main() {
 	defer cancel()
 	server.Shutdown(timeout)
 	<-done
+	flush(timeout)
 }

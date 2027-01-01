@@ -33,3 +33,7 @@ observe:
 	docker compose -f docker-compose.yml -f compose.observe.yml --profile ml up --build -d
 replay:
 	docker run --rm --network container:$$(docker compose ps -q api) -e IN_API=1 -e NEXUS_TOKEN -i grafana/k6:1.4.2 run - <tests/performance/replay.js
+
+.PHONY: benchmark-pipeline
+benchmark-pipeline:
+	python3 tests/performance/pipeline.py
